@@ -216,7 +216,7 @@ tbody th { font-family: var(--display); text-transform: uppercase; font-size: 20
     <h1>Put your hand up. <em>We'll do the rest.</em></h1>
     <p class="lede">A scope for a new SingleTrack volunteer rego platform to replace iVolunteer, with five ways we could build it. Every idea has been walked through by Margaret, who is 70, loves a chat and does not love passwords.</p>
     <dl class="meta">
-      <div><dt>Version</dt><dd>0.8 draft</dd></div>
+      <div><dt>Version</dt><dd>0.9 draft</dd></div>
       <div><dt>Issued</dt><dd>2 December 2026</dd></div>
       <div><dt>Owner</dt><dd>Operations Manager</dd></div>
       <div><dt>Covers</dt><dd>The whole volunteer journey</dd></div>
@@ -805,7 +805,7 @@ tbody th { font-family: var(--display); text-transform: uppercase; font-size: 20
         <li><strong>A named person on every card.</strong> If the Aid Station Manager or contact for that place is confirmed, their face and hello show. If not, the Volunteer Coordinator looks after the volunteer until one is, and a text goes out when it is settled.</li>
         <li><strong>"I could lead this."</strong> A place with nobody leading it invites experienced volunteers to put their hand up. Organisers confirm who leads.</li>
         <li><strong>List or map.</strong> The same jobs on a sketch map of the course. Tap a place to see who works there. The list stays for anyone who would rather read than look at a map.</li>
-        <li><strong>Name and mobile.</strong> Plus a contact for the day. No password.</li>
+        <li><strong>Name, mobile and email.</strong> Plus a contact for the day. No password. A link by email opens their page, and their phone stays signed in after that.</li>
         <li><strong>You're in.</strong> A summary on screen and by text, a reminder the day before, and one tap to swap or pull out.</li>
         <li>Anyone can skip the questions and browse every job, or ring and have an organiser sign them up.</li>
       </ul>
@@ -818,7 +818,7 @@ tbody th { font-family: var(--display); text-transform: uppercase; font-size: 20
         <li><strong>Sign up as a club or group.</strong> A club can take on a whole aid station, with a SingleTrack leader alongside.</li>
         <li><strong>Waitlist.</strong> A full job offers a waitlist and tells people when they move up.</li>
         <li><strong>Shirt size and terms.</strong> One tap for shirt size and one tick for the terms, with a link to read them.</li>
-        <li><strong>Pulling out.</strong> One tap until the lockout date. After that the page asks the volunteer to tell the Volunteer Coordinator, so the gap is known and refilled.</li>
+        <li><strong>Pulling out.</strong> One tap until seven days before the event. After that the page asks the volunteer to tell the Volunteer Coordinator, so the gap is known and refilled.</li>
       </ul>
     </div>
     <div>
@@ -846,6 +846,8 @@ tbody th { font-family: var(--display); text-transform: uppercase; font-size: 20
         <li>Ready-made exports with duplicates removed, a one-page sheet to print for each volunteer, and counts for catering and shirts.</li>
         <li>One record per person, and a lasting list of clubs and groups.</li>
         <li>Separate organiser areas, such as aid stations and everyone else.</li>
+        <li>A private "talk to the Volunteer Coordinator before rostering" flag on a person. No ratings and no written notes.</li>
+        <li>The platform sends its own volunteer emails and texts and keeps the send log. Drip stays for newsletters and marketing.</li>
       </ul>
       <h3 style="margin-top:28px">Held for later phases</h3>
       <ul class="plain">
@@ -856,7 +858,7 @@ tbody th { font-family: var(--display); text-transform: uppercase; font-size: 20
     </div>
   </div>
   <p class="note">To settle while building: a sketch map and rough runner timings for each volunteer location on the pilot course, and each Aid Station Manager's or contact's consent to have their photo shown.</p>
-  <p class="note">Phase 1 is now a long list. The team asked on 18 November 2026 for a minimum version that replaces iVolunteer, tested with real volunteers before features are added. Which Phase 1 items are needed for the pilot, and which can follow before the bigger events, is an open item below.</p>
+  <p class="note">Phase 1 is a long list. Decided 2 December 2026: all of it is built for the pilot. The team asked on 18 November 2026 for real volunteers to test it before features are added, so the pilot date needs to allow for a round of testing first.</p>
 </section>
 
 <section id="register">
@@ -902,17 +904,17 @@ tbody th { font-family: var(--display); text-transform: uppercase; font-size: 20
         <tr><td>Show clashes against the staff roster</td><td>Needs the staff roster brought in</td><td><strong>Phase 2</strong></td></tr>
         <tr><td>Load an event from a spreadsheet, with shift times tied to race and aid station times</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
         <tr><td>Waitlist that tells people when they move up</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
-        <tr><td>Lockout before the event, when volunteers must contact us to pull out</td><td>To add. The length of the lockout is to be confirmed.</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Lockout before the event, when volunteers must contact us to pull out</td><td>To add. Seven days before the event.</td><td><strong>Phase 1</strong></td></tr>
         <tr><td>Early-warning fill targets with dates</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
         <tr><td>Mark roles as essential or nice to have</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
         <tr><td>Saved, ready-made exports with duplicates removed</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
         <tr><td>Message everyone in a role type</td><td>Extends "message this team" in the example page</td><td><strong>Phase 1</strong></td></tr>
         <tr><td>A quick way for a field recruiter to add names</td><td>Extends "add by phone" in the example page</td><td><strong>Phase 1</strong></td></tr>
         <tr><td>Separate organiser areas, such as aid stations and everyone else</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
-        <tr><td>One send log, so volunteers are not flooded from several tools</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>One send log, so volunteers are not flooded from several tools</td><td>To add. The platform sends its own volunteer messages.</td><td><strong>Phase 1</strong></td></tr>
         <tr><td>A printable one-page sheet for each volunteer</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
         <tr><td>Change shifts by typing a plain request, and notify everyone</td><td>Wait until the basics are proven</td><td><strong>Phase 2</strong></td></tr>
-        <tr><td>Staff-only rating of volunteers and a do-not-use list</td><td>Needs a privacy decision first</td><td><strong>Hold</strong></td></tr>
+        <tr><td>Staff-only rating of volunteers and a do-not-use list</td><td>A simple private flag only. No ratings and no written notes. Covered in the privacy page.</td><td><strong>Phase 1</strong></td></tr>
       </tbody>
     </table>
   </div>
@@ -925,7 +927,7 @@ tbody th { font-family: var(--display); text-transform: uppercase; font-size: 20
         <tr><td>An organiser-only roster for safety officers, leaders and shuttle drivers</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
         <tr><td>One person leads a station and also works ordinary shifts, on one merged schedule</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
         <tr><td>North, mid and south leads, with everyone able to see who they report to</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
-        <tr><td>No first-timers as managers, and a record of who is willing to lead</td><td>To add. How "I could lead this" works is an open item.</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>No first-timers as managers, and a record of who is willing to lead</td><td>To add as a record of who has offered and their past events. "I could lead this" stays open to everyone and organisers confirm.</td><td><strong>Phase 1</strong></td></tr>
         <tr><td>Clubs own a whole aid station, with a SingleTrack leader alongside</td><td>To add as group sign-up</td><td><strong>Phase 1</strong></td></tr>
         <tr><td>A lasting list of clubs and groups</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
         <tr><td>Tags for hard posts: four-wheel drive, walk in, local knowledge, two people</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
@@ -994,6 +996,12 @@ tbody th { font-family: var(--display); text-transform: uppercase; font-size: 20
         <tr><td>People design the flow, then we build the minimum and test it</td><td>The example page is a draft for the team to pull apart. Features are added from what real volunteers do with it.</td></tr>
         <tr><td>Runners register through Race Roster</td><td>The later link between volunteers and race entries is built to Race Roster.</td></tr>
         <tr><td>Ideas from the 17 and 18 November meetings are kept in one register</td><td>Each idea has a phase. See the ideas register.</td></tr>
+        <tr><td>All of Phase 1 is built for the pilot</td><td>Decided 2 December 2026. A bigger first build, with testing by real volunteers before the pilot event.</td></tr>
+        <tr><td>Anyone can offer to lead, and organisers confirm</td><td>"I could lead this" stays on the public card. Organisers see each person's past events before confirming.</td></tr>
+        <tr><td>Volunteers get back in by an emailed link and stay signed in</td><td>Email is asked for at sign-up. No password. Text costs stay low.</td></tr>
+        <tr><td>Pull out is one tap until seven days before the event</td><td>Inside seven days the volunteer tells the Volunteer Coordinator, so the gap is known and refilled.</td></tr>
+        <tr><td>A simple private flag in place of ratings</td><td>Staff can flag a person as "talk to the Volunteer Coordinator before rostering". No ratings or written notes are kept.</td></tr>
+        <tr><td>Marketing email is sent through Drip</td><td>The platform sends its own volunteer confirmations, reminders and team messages. Drip stays for newsletters.</td></tr>
         <tr><td>Adults sign up themselves, kids come with a parent</td><td>Anyone 18 or over signs up in their own name. A parent or guardian adds under 18s and volunteers alongside them.</td></tr>
       </tbody>
     </table>
@@ -1003,12 +1011,7 @@ tbody th { font-family: var(--display); text-transform: uppercase; font-size: 20
       <thead><tr><th>Still open</th><th>Why it matters</th><th>Owner</th></tr></thead>
       <tbody>
         <tr><td>Which Running Wild event is the pilot, and its date</td><td>Sets the deadline for Phase 1</td><td>CONFIRM</td></tr>
-        <tr><td>Which Phase 1 items are needed for the pilot</td><td>Phase 1 has grown. The pilot needs the minimum that replaces iVolunteer.</td><td>CONFIRM</td></tr>
-        <tr><td>How leaders are chosen and shown</td><td>The team wants leaders picked early by organisers. The example page shows the lead publicly and lets anyone offer.</td><td>CONFIRM</td></tr>
-        <tr><td>How long the lockout is before an event</td><td>Sets when one-tap pull out changes to "tell us"</td><td>CONFIRM</td></tr>
-        <tr><td>How volunteers get back in: texted link, emailed link or staying signed in</td><td>Shapes the sign-in and the text costs</td><td>CONFIRM</td></tr>
-        <tr><td>Which email tool and CRM the platform connects to</td><td>One send log and one record per person depend on it</td><td>CONFIRM</td></tr>
-        <tr><td>Whether staff can rate volunteers or keep a do-not-use list</td><td>A privacy decision is needed before anything is built</td><td>CONFIRM</td></tr>
+        <tr><td>Which CRM holds the one record per person, and how it links to Drip</td><td>Opt-outs and contact details need to match in both places</td><td>CONFIRM</td></tr>
         <tr><td>The entry reward, written down as one rule for all events</td><td>How much credit a shift earns and how long it lasts, so the platform can record it the same way everywhere</td><td>CONFIRM</td></tr>
         <tr><td>Privacy page and data retention period</td><td>Needs a named owner and a plain-English policy before launch</td><td>CONFIRM</td></tr>
       </tbody>
@@ -1026,6 +1029,7 @@ tbody th { font-family: var(--display); text-transform: uppercase; font-size: 20
     <div>
       <h3>Version history</h3>
       <ul class="plain">
+        <li>v0.9, 2 December 2026: open items answered by the Operations Manager. All of Phase 1 is built for the pilot, anyone can offer to lead, sign-in is by emailed link, lockout is seven days, a simple flag replaces ratings and Drip is confirmed.</li>
         <li>v0.8, 2 December 2026: ideas from the 17 and 18 November team meetings added as a register with a phase for each. Phase 1 widened. Five decisions recorded, Race Roster confirmed and six items opened.</li>
         <li>v0.7, 16 November 2026: the Crew Club (Idea 5 and Phase 3) renamed the Volunteer Passport.</li>
         <li>v0.6, 16 November 2026: place and job now lead every card, with the Aid Station Manager or contact added when confirmed and the Volunteer Coordinator as the named person until then. "I could lead this" added. The word "crew" dropped for volunteers.</li>
