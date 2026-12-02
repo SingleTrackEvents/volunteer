@@ -216,8 +216,8 @@ tbody th { font-family: var(--display); text-transform: uppercase; font-size: 20
     <h1>Put your hand up. <em>We'll do the rest.</em></h1>
     <p class="lede">A scope for a new SingleTrack volunteer rego platform to replace iVolunteer, with five ways we could build it. Every idea has been walked through by Margaret, who is 70, loves a chat and does not love passwords.</p>
     <dl class="meta">
-      <div><dt>Version</dt><dd>0.7 draft</dd></div>
-      <div><dt>Issued</dt><dd>16 November 2026</dd></div>
+      <div><dt>Version</dt><dd>0.8 draft</dd></div>
+      <div><dt>Issued</dt><dd>2 December 2026</dd></div>
       <div><dt>Owner</dt><dd>Operations Manager</dd></div>
       <div><dt>Covers</dt><dd>The whole volunteer journey</dd></div>
     </dl>
@@ -229,6 +229,7 @@ tbody th { font-family: var(--display); text-transform: uppercase; font-size: 20
       <a href="#left-field">Five from left field</a>
       <a href="#pick">Our pick</a>
       <a href="#phase-one">Phase 1</a>
+      <a href="#register">Ideas register</a>
       <a href="#open">Decisions</a>
     </nav>
   </div>
@@ -779,9 +780,9 @@ tbody th { font-family: var(--display); text-transform: uppercase; font-size: 20
     <h3>Ask who you're here for, choose where to help, <em>confirm by text.</em></h3>
     <p class="why">No single idea wins on its own. The front door from Idea 2 gets Margaret in. The photo cards from Idea 3 let everyone else browse. The messages and password-free link from Idea 4 keep her informed and get her back in. Two ideas from the left-field round are now part of it: every place shows a named person who looks after its volunteers (from Join Deb's Crew), and the first question is "Who are you here for?" (Follow My Runner). Build that as our own lean web app, so we keep control of the sign-in and of where details are stored, then add race-day tools and the passport once the basics are proven. The Trail Map from Idea 1 is in from the start as a second way to choose where to help, beside the list.</p>
     <div class="phases">
-      <div><b>Phase 1: the basics, done beautifully</b><span>Who are you here for, three questions, job cards led by the place and the job with a named person on each, a sketch map of where volunteers are needed, password-free sign-up, reminders, a live roster and messaging for organisers. Pilot at one smaller Running Wild event.</span></div>
-      <div><b>Phase 2: race day</b><span>Race-day check-in, printable rosters and reporting.</span></div>
-      <div><b>Phase 3: the Volunteer Passport</b><span>Passport stamps, rewards, team sign-ups and one-tap sign-up for regulars.</span></div>
+      <div><b>Phase 1: the basics, done beautifully</b><span>Who are you here for, three questions, job cards led by the place and the job with a named person on each, a sketch map of where volunteers are needed, password-free sign-up, more than one shift on a personal run sheet, reminders, a waitlist, a live roster and messaging for organisers. Pilot at one smaller Running Wild event.</span></div>
+      <div><b>Phase 2: race day</b><span>Race-day check-in, reporting, shift bundles, the link to Race Roster and a safety officer pool that carries across events.</span></div>
+      <div><b>Phase 3: the Volunteer Passport</b><span>Hours served, a Volunteers' Hall of Fame, passport stamps, rewards and one-tap sign-up for regulars. Pride first, credits as a bonus.</span></div>
     </div>
     <p class="why">This fits the decisions made on 12 November 2026. SingleTrack builds and looks after the platform in-house, the budget stays lean, and the pilot is a small Running Wild event. At 500 to 1,500 volunteers a year, hosting and text fees stay small. The sign-up lives on its own page, linked from the SingleTrack website.</p>
   </div>
@@ -808,6 +809,17 @@ tbody th { font-family: var(--display); text-transform: uppercase; font-size: 20
         <li><strong>You're in.</strong> A summary on screen and by text, a reminder the day before, and one tap to swap or pull out.</li>
         <li>Anyone can skip the questions and browse every job, or ring and have an organiser sign them up.</li>
       </ul>
+      <h3 style="margin-top:28px">Added from the team meetings</h3>
+      <ul class="plain">
+        <li><strong>Read the job before saying yes.</strong> Every job has its full brief: where to check in and when, the time to be in position, which corner, a photo, what to bring and whether a meal is provided.</li>
+        <li><strong>More than one shift.</strong> A volunteer can take several shifts and sees them as one run sheet in time order. After each yes, the page offers other shifts that do not clash.</li>
+        <li><strong>Just say when.</strong> Early in recruitment an event can ask only "are you in, and when are you free?" Organisers place people later and a text confirms the job.</li>
+        <li><strong>Browse by type of job or by time.</strong> Cards can be grouped by role type as well as by place, and sorted by start time.</li>
+        <li><strong>Sign up as a club or group.</strong> A club can take on a whole aid station, with a SingleTrack leader alongside.</li>
+        <li><strong>Waitlist.</strong> A full job offers a waitlist and tells people when they move up.</li>
+        <li><strong>Shirt size and terms.</strong> One tap for shirt size and one tick for the terms, with a link to read them.</li>
+        <li><strong>Pulling out.</strong> One tap until the lockout date. After that the page asks the volunteer to tell the Volunteer Coordinator, so the gap is known and refilled.</li>
+      </ul>
     </div>
     <div>
       <h3>What the team gets</h3>
@@ -821,14 +833,140 @@ tbody th { font-family: var(--display); text-transform: uppercase; font-size: 20
         <li>A printable roster for each place.</li>
         <li>Past volunteers' contact details brought across from iVolunteer, with an invitation and an opt-out.</li>
       </ul>
+      <h3 style="margin-top:28px">Added from the team meetings</h3>
+      <ul class="plain">
+        <li>Load an event from a spreadsheet. Shift times follow the race and aid station times, and a group of shifts, or the whole event, can be moved together.</li>
+        <li>Edit a shift and add people to it on one screen.</li>
+        <li>Clashes and overlaps are flagged for any volunteer on more than one shift.</li>
+        <li>Each job is marked essential or nice to have, with fill targets by date and an early warning when a target is missed.</li>
+        <li>An organiser-only roster for Aid Station Managers, safety officers and shuttle drivers. One person can lead a place and also work ordinary shifts, on one merged schedule.</li>
+        <li>North, mid and south leads, so every volunteer can see who they report to.</li>
+        <li>Tags for the hard posts: four-wheel drive, walk in, local knowledge, two people.</li>
+        <li>Message everyone in a role type, such as all Course Marshals, with one send log so volunteers are not flooded.</li>
+        <li>Ready-made exports with duplicates removed, a one-page sheet to print for each volunteer, and counts for catering and shirts.</li>
+        <li>One record per person, and a lasting list of clubs and groups.</li>
+        <li>Separate organiser areas, such as aid stations and everyone else.</li>
+      </ul>
       <h3 style="margin-top:28px">Held for later phases</h3>
       <ul class="plain">
-        <li>Race-day check-in and reporting (Phase 2).</li>
-        <li>Volunteer Passport stamps, rewards and team sign-ups (Phase 3).</li>
+        <li>Race-day check-in, reporting, shift bundles, the Race Roster link and the safety officer pool (Phase 2).</li>
+        <li>Hours served, the Hall of Fame, Volunteer Passport stamps and rewards (Phase 3).</li>
+        <li>Every idea and its timing is in the <a href="#register">ideas register</a>.</li>
       </ul>
     </div>
   </div>
   <p class="note">To settle while building: a sketch map and rough runner timings for each volunteer location on the pilot course, and each Aid Station Manager's or contact's consent to have their photo shown.</p>
+  <p class="note">Phase 1 is now a long list. The team asked on 18 November 2026 for a minimum version that replaces iVolunteer, tested with real volunteers before features are added. Which Phase 1 items are needed for the pilot, and which can follow before the bigger events, is an open item below.</p>
+</section>
+
+<section id="register">
+  <div class="sec-head">
+    <span class="label">Nothing gets lost</span>
+    <h2>The ideas register</h2>
+    <p class="prose">Every volunteer platform idea raised in the team meetings of 17 and 18 November 2026, and when we would build it. The meetings were recorded and the list was drawn from the transcripts. The transcripts are machine-made, so anything unclear was left out. Add new ideas here as they come up.</p>
+  </div>
+  <h3 style="margin:28px 0 10px">Signing up</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Idea from the meetings</th><th>Where it stands</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td>Visual landing page of image cards</td><td>In the example page, by place. Cards by role type to be added.</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Open with what inspires you, then availability, then choose</td><td>In the example page</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>About three recommended roles, plus pick your own, weighted to what needs filling</td><td>In the example page</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Early on, only ask "are you in, and when?", then organisers allocate</td><td>A setting for each event. This is the Just Say When idea.</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Read the full role brief before signing up</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>A check-in time and place, and an "in position" time, on every role</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Role detail: which corner, a photo, the sign, directions, the aid station manual</td><td>To add. It needs real content for each event.</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Sort and filter shifts by time</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Several shifts shown as one personal run sheet</td><td>To add. The example page allows one job per person.</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Confirmation summary that also verifies the mobile or email</td><td>Summary is in the example page. Verify step to add.</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Suggest other shifts that do not clash</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Terms and conditions tick with a link</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Shirt size at sign-up</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Sign up a friend without knowing their email</td><td>In the example page</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Better role titles, language and pictures to sell the roles</td><td>The approach is in the example page. It needs real content.</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Bundles: a mix of roles across a weekend</td><td>Wait until single shifts work well</td><td><strong>Phase 2</strong></td></tr>
+        <tr><td>Twin appointments: a popular role comes with a Course Marshal shift</td><td>Wait until single shifts work well</td><td><strong>Phase 2</strong></td></tr>
+        <tr><td>A shareable "I've signed up" social tile</td><td>Nice to have</td><td><strong>Phase 2</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 style="margin:28px 0 10px">Organiser tools</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Idea from the meetings</th><th>Where it stands</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td>Edit a shift and add people on one screen</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Move a group of roles, or the whole event, to new times together</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Show clashes and overlaps for a volunteer</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Show clashes against the staff roster</td><td>Needs the staff roster brought in</td><td><strong>Phase 2</strong></td></tr>
+        <tr><td>Load an event from a spreadsheet, with shift times tied to race and aid station times</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Waitlist that tells people when they move up</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Lockout before the event, when volunteers must contact us to pull out</td><td>To add. The length of the lockout is to be confirmed.</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Early-warning fill targets with dates</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Mark roles as essential or nice to have</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Saved, ready-made exports with duplicates removed</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Message everyone in a role type</td><td>Extends "message this team" in the example page</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>A quick way for a field recruiter to add names</td><td>Extends "add by phone" in the example page</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Separate organiser areas, such as aid stations and everyone else</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>One send log, so volunteers are not flooded from several tools</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>A printable one-page sheet for each volunteer</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Change shifts by typing a plain request, and notify everyone</td><td>Wait until the basics are proven</td><td><strong>Phase 2</strong></td></tr>
+        <tr><td>Staff-only rating of volunteers and a do-not-use list</td><td>Needs a privacy decision first</td><td><strong>Hold</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 style="margin:28px 0 10px">Leaders and structure</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Idea from the meetings</th><th>Where it stands</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td>Lock in leaders early</td><td>Supported. A lead can be added at any time.</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>An organiser-only roster for safety officers, leaders and shuttle drivers</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>One person leads a station and also works ordinary shifts, on one merged schedule</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>North, mid and south leads, with everyone able to see who they report to</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>No first-timers as managers, and a record of who is willing to lead</td><td>To add. How "I could lead this" works is an open item.</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Clubs own a whole aid station, with a SingleTrack leader alongside</td><td>To add as group sign-up</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>A lasting list of clubs and groups</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Tags for hard posts: four-wheel drive, walk in, local knowledge, two people</td><td>To add</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>A safety officer pool that carries across events, with qualifications</td><td>Needs more than one event on the platform</td><td><strong>Phase 2</strong></td></tr>
+        <tr><td>Invite people already coming to one event to help at the one before</td><td>Needs more than one event on the platform</td><td><strong>Phase 2</strong></td></tr>
+        <tr><td>Leader tools: stock take and reminders</td><td>Fits the aid station app</td><td><strong>Outside</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 style="margin:28px 0 10px">Recognition and rewards</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Idea from the meetings</th><th>Where it stands</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td>A "meal provided" line on each role, and a catering count</td><td>To add. Covers food for volunteers who leave early.</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>Report credits issued for each event</td><td>Needs the entry reward written as one rule</td><td><strong>Phase 2</strong></td></tr>
+        <tr><td>Lead with kudos and pride, with credits as a bonus</td><td>Reshapes the Volunteer Passport</td><td><strong>Phase 3</strong></td></tr>
+        <tr><td>Volunteers' Hall of Fame and hours served</td><td>Hours are recorded from Phase 1 and shown in Phase 3</td><td><strong>Phase 3</strong></td></tr>
+        <tr><td>Profiles of long-servers and first-timers, and a "year that was"</td><td>The platform supplies the numbers. The stories are a social media job.</td><td><strong>Phase 3</strong></td></tr>
+        <tr><td>An hours-based tier with kit, sponsor discounts and a discount in place of credit</td><td>Needs a policy decision first</td><td><strong>Phase 3</strong></td></tr>
+        <tr><td>Show credits rising as shifts are added</td><td>Pulls against "credits as a bonus". To settle with the reward rule.</td><td><strong>Phase 3</strong></td></tr>
+        <tr><td>A volunteer shift offered at race checkout, or entries with shifts built in</td><td>Needs an in-house rego platform</td><td><strong>Later</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 style="margin:28px 0 10px">Data and race day</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Idea from the meetings</th><th>Where it stands</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td>One record per person, with no duplicate emails</td><td>The foundation of the build</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>A profile with history and credentials</td><td>Basics first: events, shifts and hours</td><td><strong>Phase 1</strong></td></tr>
+        <tr><td>One CRM, linked to the volunteer data</td><td>To decide before building</td><td><strong>Hold</strong></td></tr>
+        <tr><td>Know who is both a runner and a volunteer, linked to Race Roster</td><td>Wait until the pilot is done</td><td><strong>Phase 2</strong></td></tr>
+        <tr><td>Check-in that records who turned up, done in person with the Volunteer Coordinator</td><td>Geolocation was raised and not favoured</td><td><strong>Phase 2</strong></td></tr>
+        <tr><td>One SingleTrack login for racing, volunteering and results</td><td>Needs an in-house rego platform</td><td><strong>Later</strong></td></tr>
+        <tr><td>Digital bib collection for runners</td><td>Parked by the team for twelve months</td><td><strong>Outside</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">"Phase 1" means built for the pilot or soon after. "Hold" means a decision is needed before any build. "Outside" means the idea is a good one that belongs in another tool.</p>
 </section>
 
 <section id="open">
@@ -851,6 +989,11 @@ tbody th { font-family: var(--display); text-transform: uppercase; font-size: 20
         <tr><td>The place and the job lead, the person follows</td><td>Places often have nobody leading them when sign-ups open. Cards are titled by place and job. The Aid Station Manager or contact is added when confirmed, and the Volunteer Coordinator is the named person until then.</td></tr>
         <tr><td>The word "crew" is not used for volunteers</td><td>It already means the Event Operational Crew and a runner's support people. The volunteers at a place are "the team", people are "volunteers", and the staff side is the "Organiser view".</td></tr>
         <tr><td>The Trail Map view is in Phase 1</td><td>Each event needs a simple sketch map with its volunteer locations pinned. The list view stays beside it.</td></tr>
+        <tr><td>The volunteer platform comes before an in-house race rego platform</td><td>Agreed at the 18 November 2026 team meeting. The Operations Manager owns it. Work starts over the Christmas break.</td></tr>
+        <tr><td>No switch-over before Buffalo Stampede</td><td>iVolunteer stays for Buffalo Stampede. The new platform is trialled at a smaller event before GPT.</td></tr>
+        <tr><td>People design the flow, then we build the minimum and test it</td><td>The example page is a draft for the team to pull apart. Features are added from what real volunteers do with it.</td></tr>
+        <tr><td>Runners register through Race Roster</td><td>The later link between volunteers and race entries is built to Race Roster.</td></tr>
+        <tr><td>Ideas from the 17 and 18 November meetings are kept in one register</td><td>Each idea has a phase. See the ideas register.</td></tr>
         <tr><td>Adults sign up themselves, kids come with a parent</td><td>Anyone 18 or over signs up in their own name. A parent or guardian adds under 18s and volunteers alongside them.</td></tr>
       </tbody>
     </table>
@@ -860,7 +1003,12 @@ tbody th { font-family: var(--display); text-transform: uppercase; font-size: 20
       <thead><tr><th>Still open</th><th>Why it matters</th><th>Owner</th></tr></thead>
       <tbody>
         <tr><td>Which Running Wild event is the pilot, and its date</td><td>Sets the deadline for Phase 1</td><td>CONFIRM</td></tr>
-        <tr><td>Which runner rego platform SingleTrack uses</td><td>Needed for the later link between volunteer credits and race entries</td><td>CONFIRM</td></tr>
+        <tr><td>Which Phase 1 items are needed for the pilot</td><td>Phase 1 has grown. The pilot needs the minimum that replaces iVolunteer.</td><td>CONFIRM</td></tr>
+        <tr><td>How leaders are chosen and shown</td><td>The team wants leaders picked early by organisers. The example page shows the lead publicly and lets anyone offer.</td><td>CONFIRM</td></tr>
+        <tr><td>How long the lockout is before an event</td><td>Sets when one-tap pull out changes to "tell us"</td><td>CONFIRM</td></tr>
+        <tr><td>How volunteers get back in: texted link, emailed link or staying signed in</td><td>Shapes the sign-in and the text costs</td><td>CONFIRM</td></tr>
+        <tr><td>Which email tool and CRM the platform connects to</td><td>One send log and one record per person depend on it</td><td>CONFIRM</td></tr>
+        <tr><td>Whether staff can rate volunteers or keep a do-not-use list</td><td>A privacy decision is needed before anything is built</td><td>CONFIRM</td></tr>
         <tr><td>The entry reward, written down as one rule for all events</td><td>How much credit a shift earns and how long it lasts, so the platform can record it the same way everywhere</td><td>CONFIRM</td></tr>
         <tr><td>Privacy page and data retention period</td><td>Needs a named owner and a plain-English policy before launch</td><td>CONFIRM</td></tr>
       </tbody>
@@ -878,6 +1026,7 @@ tbody th { font-family: var(--display); text-transform: uppercase; font-size: 20
     <div>
       <h3>Version history</h3>
       <ul class="plain">
+        <li>v0.8, 2 December 2026: ideas from the 17 and 18 November team meetings added as a register with a phase for each. Phase 1 widened. Five decisions recorded, Race Roster confirmed and six items opened.</li>
         <li>v0.7, 16 November 2026: the Crew Club (Idea 5 and Phase 3) renamed the Volunteer Passport.</li>
         <li>v0.6, 16 November 2026: place and job now lead every card, with the Aid Station Manager or contact added when confirmed and the Volunteer Coordinator as the named person until then. "I could lead this" added. The word "crew" dropped for volunteers.</li>
         <li>v0.5, 13 November 2026: Trail Map view moved from Phase 2 into Phase 1. Example page now set at the Mt Buller SkyRun.</li>
