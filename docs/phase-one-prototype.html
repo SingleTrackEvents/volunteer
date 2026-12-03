@@ -90,8 +90,9 @@ h3 { font-size: 30px; }
 label { font-weight: 700; display: block; }
 .field { display: flex; flex-direction: column; gap: 5px; }
 .field .why { font-size: 16px; color: var(--slate); }
-input[type="text"], input[type="tel"], textarea { font: inherit; font-size: 20px; min-height: 56px; padding: 12px 14px; border: 2px solid var(--slate); border-radius: 6px; background: var(--panel); color: var(--ink); width: 100%; }
+input[type="text"], input[type="tel"], input[type="email"], textarea { font: inherit; font-size: 20px; min-height: 56px; padding: 12px 14px; border: 2px solid var(--slate); border-radius: 6px; background: var(--panel); color: var(--ink); width: 100%; }
 textarea { font-size: 18px; line-height: 1.45; min-height: 170px; resize: vertical; }
+textarea.short { min-height: 96px; }
 .err { background: var(--coral-soft); color: var(--coral-ink); border-left: 6px solid var(--coral-ink); padding: 10px 14px; font-weight: 600; }
 .note { background: var(--teal-soft); border-left: 6px solid var(--teal-ink); padding: 12px 14px; font-weight: 600; }
 
@@ -107,7 +108,7 @@ textarea { font-size: 18px; line-height: 1.45; min-height: 170px; resize: vertic
 .invite { border: 2px dashed var(--rule); border-radius: 4px; padding: 12px 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .role { color: var(--slate); font-size: 16px; }
 .hello { font-style: italic; }
-.facts { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; font-size: 17px; }
+.facts { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; font-size: 18px; }
 .facts dt { color: var(--slate); font-weight: 600; }
 .facts dd { margin: 0; }
 @media (max-width: 440px) { .facts { grid-template-columns: minmax(0, 1fr); gap: 0; } .facts dd { margin-bottom: 8px; } .facts dd:last-child { margin-bottom: 0; } }
@@ -116,7 +117,7 @@ textarea { font-size: 18px; line-height: 1.45; min-height: 170px; resize: vertic
 .cap { font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; color: var(--slate); }
 
 /* Text-message preview */
-.txt { background: var(--bubble); border-radius: 20px 20px 20px 4px; padding: 14px 16px; font-size: 17px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.txt { background: var(--bubble); border-radius: 20px 20px 20px 4px; padding: 14px 16px; font-size: 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .linkbtn { display: block; margin-top: 10px; width: 100%; min-height: 52px; background: var(--panel); border: 2px solid var(--teal-ink); border-radius: 12px; color: var(--teal-ink); font-weight: 700; font-size: 18px; text-decoration: underline; text-underline-offset: 3px; padding: 10px 14px; }
 
 /* You're in */
@@ -144,7 +145,7 @@ section.box h3 { font-size: 30px; }
 .tl li:last-child::after { display: none; }
 .tl li.done::before { background: var(--teal-ink); }
 .tl b { font-weight: 700; }
-.tl span { color: var(--slate); font-size: 17px; }
+.tl span { color: var(--slate); font-size: 18px; }
 .saved { font-weight: 600; }
 .saved b { color: var(--teal-ink); }
 .friends { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -212,8 +213,9 @@ main.wide .map { max-width: 760px; }
 .pill.need { background: var(--coral-soft); color: var(--coral-ink); border-color: var(--coral-ink); }
 .pill.some { color: var(--coral-ink); border-color: var(--coral-ink); }
 .pill.ok { background: var(--teal-soft); color: var(--teal-ink); border-color: var(--teal-ink); }
-.meter { height: 12px; background: var(--rule); overflow: hidden; }
+.meter { position: relative; height: 14px; background: var(--rule); overflow: hidden; }
 .meter i { display: block; height: 100%; background: var(--teal-ink); }
+.meter .tg { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--ink); }
 .names { display: flex; flex-wrap: wrap; gap: 8px; font-size: 16px; }
 .chip { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--panel); border: 2px solid var(--rule); border-radius: 99px; padding: 4px 6px 4px 14px; font-size: 16px; font-weight: 600; text-align: left; }
 .chip:hover { border-color: var(--teal-ink); }
@@ -225,12 +227,72 @@ main.wide .map { max-width: 760px; }
 .ract { display: flex; flex-wrap: wrap; gap: 8px; }
 .ract button { min-height: 44px; background: none; border: 2px solid var(--rule); border-radius: 4px; padding: 7px 14px; font-size: 16px; font-weight: 600; }
 .ract button:hover { border-color: var(--teal-ink); }
+.ract button[aria-pressed="true"] { background: var(--teal-soft); border-color: var(--teal-ink); color: var(--ink); }
+.ract button[aria-pressed="true"]::before { content: "\2713  "; color: var(--teal-ink); font-weight: 800; }
 .sheet { max-width: 560px; display: flex; flex-direction: column; gap: 16px; }
 .log { display: flex; flex-direction: column; gap: 10px; }
 .log ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .log li { background: var(--panel); border: 1px solid var(--rule); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
 .log li b { font-size: 16px; }
 .toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--band); color: var(--band-ink); padding: 12px 18px; border-radius: 4px; font-size: 16px; max-width: min(92vw, 460px); text-align: center; border: 1px solid var(--band-soft); box-shadow: 0 6px 20px var(--shade); }
+/* Job type, job brief and browse groups */
+.ttag { align-self: flex-start; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-ink); }
+.briefbtn { align-self: flex-start; }
+.brief { border-top: 1px solid var(--rule); padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+.do { margin: 0; padding-left: 22px; }
+.byrow { display: flex; flex-direction: column; gap: 8px; }
+.jgroup { display: flex; flex-direction: column; gap: 14px; }
+.ghead, .dayhead { font-size: 32px; color: var(--teal-ink); border-bottom: 2px solid var(--ink); padding-bottom: 4px; margin-top: 8px; }
+
+/* Shirt sizes and the terms tick */
+.sizes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.size { min-height: 60px; background: var(--panel); border: 2px solid var(--rule); border-radius: 10px; font-size: 22px; font-weight: 700; }
+.size:hover { border-color: var(--teal-ink); }
+.size[aria-pressed="true"] { border: 3px solid var(--teal-ink); background: var(--teal-soft); }
+.tick { display: flex; gap: 14px; align-items: center; background: var(--panel); border: 2px solid var(--slate); border-radius: 10px; padding: 12px 16px; min-height: 64px; cursor: pointer; }
+.tick input { flex: none; width: 30px; height: 30px; margin: 0; accent-color: var(--teal-ink); }
+.linkish { align-self: flex-start; background: none; border: 0; min-height: 48px; padding: 8px 0; color: var(--teal-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; margin-top: -8px; }
+.wrap { overflow-wrap: anywhere; }
+
+/* The email preview */
+.mail { background: var(--panel); border: 1px solid var(--rule); border-top: 6px solid var(--teal); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; overflow-wrap: anywhere; }
+.mhead { font-size: 16px; color: var(--slate); border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
+.mhead b { color: var(--ink); }
+.mail .linkbtn { margin-top: 0; }
+
+/* Pulling out inside seven days, and the waitlist */
+.late { background: var(--coral-soft); border-left: 6px solid var(--coral-ink); padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.wpos { display: block; font-weight: 600; margin-top: 4px; }
+
+/* Demo control, below the page */
+.demo { max-width: 560px; margin: 0 auto; padding-block: 22px 0; display: flex; flex-direction: column; gap: 8px; text-align: center; }
+.demo .seg button { font-size: 16px; line-height: 1.25; }
+
+/* Organiser additions */
+.tagrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill.ess { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tgtline { font-weight: 600; }
+.tgtline b.on { color: var(--teal-ink); }
+.tgtline b.behind { color: var(--coral-ink); }
+.flagline { color: var(--coral-ink); font-weight: 600; }
+.pullbox { border: 2px solid var(--coral-ink); background: var(--coral-soft); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.wline { font-weight: 600; }
+.tochoice { display: flex; flex-direction: column; gap: 8px; }
+.toggle { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; text-align: left; background: var(--panel); border: 2px solid var(--rule); border-radius: 10px; padding: 10px 14px; font-weight: 700; }
+.toggle:hover { border-color: var(--teal-ink); }
+.toggle > span:nth-child(2) { flex: 1; min-width: 0; }
+.knob { flex: none; position: relative; width: 52px; height: 30px; border-radius: 99px; background: var(--rule); }
+.knob::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--panel); border: 1px solid var(--slate); }
+.toggle[aria-checked="true"] { border-color: var(--coral-ink); }
+.toggle[aria-checked="true"] .knob { background: var(--coral-ink); }
+.toggle[aria-checked="true"] .knob::after { left: 25px; }
+.tstate { flex: none; font-size: 16px; }
+.cgrid { display: grid; gap: 16px; }
+@media (min-width: 820px) { .cgrid { grid-template-columns: 1fr 1fr; } }
+.cells { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.cells span { display: flex; flex-direction: column; align-items: center; min-width: 58px; border: 1px solid var(--rule); padding: 6px 10px; font-size: 15px; font-weight: 600; color: var(--slate); }
+.cells span.wide { align-items: flex-start; }
+.cells b { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; color: var(--ink); }
 .foot { max-width: 800px; margin: 0 auto; padding-block: 8px 40px; color: var(--slate); font-size: 14.5px; text-align: center; }
 </style>
 
@@ -243,7 +305,8 @@ main.wide .map { max-width: 760px; }
 </div></div>
 <div id="hero"></div>
 <div class="gut"><main id="app"></main></div>
-<p class="foot gut">Example page for Phase 1. Real: the places, races, start times, aid station hours, the Mirimbah Park toilets and the Village Square address. Examples made up for the demo: the teams, the names (Kim, the Volunteer Coordinator, is an example name too), who leads each job, the jobs, shift times, volunteer numbers, the &ldquo;around&rdquo; times, what to bring and the message counts. Nothing you type is saved or sent, and no texts go out. Logos belong to SingleTrack Events. Real photos replace the initials.</p>
+<div id="demo" class="demo gut"></div>
+<p class="foot gut">Example page for Phase 1. Real: the places, races, start times, aid station hours, the Mirimbah Park toilets and the Village Square address. Examples made up for the demo: the teams, the names (Kim, the Volunteer Coordinator, is an example name too), who leads each job, the jobs (the Saturday set-up, start line Course Marshal and pack-down jobs were added as examples), shift times, check-in and in-position times, the job briefs, what to bring, the meals, the volunteer shirt, which jobs are essential, the fill targets, the waitlist, volunteer numbers, the &ldquo;around&rdquo; times and the message counts. The terms are a placeholder. Nothing you type is saved or sent, and no texts or emails go out. Logos belong to SingleTrack Events. Real photos replace the initials.</p>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -269,58 +332,140 @@ const marks = [
   { id: 'craigs', name: "Craig's Hut", lat: -37.110, lon: 146.535 }
 ];
 const races = { 45: '45km', 36: '36km', 22: '22km', 5: '5km', kids: '2km Kids' };
+// Shifts run on two days. Times are minutes after midnight.
+const DAYS = { sat: 'Saturday 5 December', sun: 'Sunday 6 December' };
+const fmt = m => { const h = Math.floor(m / 60), mm = m % 60; return ((h + 11) % 12 + 1) + (mm ? '.' + String(mm).padStart(2, '0') : '') + (h < 12 ? 'am' : 'pm'); };
+// Types of job, for browsing and for messages. hi: how a message to the whole type starts.
+const TYPES = [
+  { id: 'aid', name: 'Aid station', btn: 'Everyone at the aid stations', many: 'everyone at the aid stations', hi: 'Hi aid station volunteers' },
+  { id: 'marshal', name: 'Course Marshal', btn: 'All Course Marshals', many: 'all Course Marshals', hi: 'Hi Course Marshals' },
+  { id: 'finish', name: 'Start and finish', btn: 'Everyone at the start and finish', many: 'everyone at the start and finish', hi: 'Hi start and finish volunteers' },
+  { id: 'setup', name: 'Set-up and pack-down', btn: 'The set-up and pack-down teams', many: 'the set-up and pack-down teams', hi: 'Hi set-up and pack-down volunteers' }
+];
+const typeName = c => TYPES.find(t => t.id === c.type).name;
+const MEALS = { sat: 'Saturday sausage sizzle', sun: 'Sunday lunch packs' };
 // Each job sits at a place and has a team of volunteers. The lead is optional: null means nobody is confirmed yet,
 // so Kim, the Volunteer Coordinator (an example name), looks after the team until someone is.
 // title: what the card is called. tn: the team. short and jn: for the swap and join buttons. aid: an aid station.
+// day, s, e: the shift. ess: essential (true) or nice to have. target: the fill target. meal: k is the meal it counts towards.
+// brief: the job brief shown before signing up. Every job, time, brief, meal and target here is an example for the demo.
+// The set-up, start line and pack-down jobs were added as examples so some shifts do not clash.
 const KIM = 'Kim';
 const groups = [
-  { id: 'stirling', loc: 'stirling', title: 'Mt Stirling aid station', tn: 'Mt Stirling team', short: 'Mt Stirling', jn: 'at Mt Stirling', aid: true,
+  { id: 'setup', loc: 'village', title: 'Village Square: set-up', tn: 'set-up team', short: 'set-up', jn: 'for set-up', type: 'setup', ess: true, lead: null,
+    job: 'Set up the start and finish the day before: fencing, flags, tables and the finish arch', place: 'Village Square, at the start and finish',
+    day: 'sat', s: 780, e: 1020, period: 'sat', styles: ['feet', 'chat'], need: 4, have: 1,
+    perks: 'A good way to meet the team before race day', target: { pct: 75, by: '22 November' },
+    meal: { k: 'sat', text: 'Yes. A sausage sizzle at Village Square when we finish, about 5pm.' },
+    brief: { checkin: 'Event HQ at Village Square, 12.45pm', pos: '1pm, ready to start', bring: 'Sturdy shoes, gloves if you have them, a hat, sunscreen and a warm layer for later',
+      doing: ['Put up fencing and flags around the start and finish', 'Set out tables and chairs for the finish area', 'Help build the finish arch. Lots of hands make it quick'] } },
+  { id: 'startm', loc: 'village', title: 'Village Square: start line Course Marshal', tn: 'start line team', short: 'the start line', jn: 'at the start line', type: 'marshal', ess: true, lead: null, start: true,
+    job: 'Course Marshal. Keep the start clear and point runners the right way out of the village', place: 'Village Square, at the start',
+    day: 'sun', s: 420, e: 615, period: 'am', styles: ['feet'], need: 2, have: 0,
+    perks: 'You see every race start. The 45km and 36km go at 8am, the 22km at 9am and the 5km at 10am', target: { pct: 100, by: '29 November' },
+    meal: { k: null, text: 'No meal, but tea, coffee and something sweet at Event HQ.' },
+    brief: { checkin: 'Event HQ at Village Square, 6.45am', pos: '7.15am, at the start line', bring: 'Hat, sunscreen, a warm layer and a water bottle. We give you a hi-vis vest',
+      doing: ['Keep the start area clear of cars and people', 'Point runners the right way out of the village', 'Cheer every start, then hand your vest back at Event HQ'] } },
+  { id: 'stirling', loc: 'stirling', title: 'Mt Stirling aid station', tn: 'Mt Stirling team', short: 'Mt Stirling', jn: 'at Mt Stirling', aid: true, type: 'aid', ess: true,
     lead: { name: 'Jo', hello: "Up on Mt Stirling we keep runners fed, watered and smiling. I need a few more mates for the morning." },
-    job: 'Fill bottles and hand out food to runners', place: 'Mt Stirling aid station', time: '7am to 1.30pm', period: 'am', styles: ['feet', 'chat'], need: 4, have: 1,
-    perks: 'You work alongside the Aid Station Manager all morning. Bring a warm layer, it is a mountain',
-    sees: { 45: 'around 9.30am', 36: 'around 9.30am', 22: 'around 10.30am' } },
-  { id: 'mirimbah', loc: 'mirimbah', title: 'Mirimbah Park aid station', tn: 'Mirimbah Park team', short: 'Mirimbah Park', jn: 'at Mirimbah Park', aid: true, lead: null,
-    job: 'Fill bottles and hand out food to runners', place: 'Mirimbah Park aid station', time: '7.30am to 3.30pm', period: 'am', styles: ['feet', 'chat', 'quiet'], need: 2, have: 0,
-    perks: 'Public toilets at the park. Bring a camp chair',
-    sees: { 45: 'around 12.30pm', 36: 'around 11.30am' } },
-  { id: 'crossing', loc: 'crossing', title: 'Mirimbah Road crossing', tn: 'road crossing team', short: 'the road crossing', jn: 'at the road crossing', lead: null,
-    job: 'Course Marshal. Hold runners at the road crossing until it is safe to go', place: 'Mirimbah Road crossing, beside Mirimbah Park', time: '10.30am to 3.30pm', period: 'mid', styles: ['feet', 'quiet'], need: 2, have: 2,
-    perks: 'You work in a pair. A calm, quiet spot and an important job. Bring a camp chair',
-    sees: { 45: 'around 12.30pm', 36: 'around 11.30am' } },
-  { id: 'medals', loc: 'village', title: 'Village Square: finish line medals', tn: 'finish medals team', short: 'finish medals', jn: 'for finish medals',
+    job: 'Fill bottles and hand out food to runners', place: 'Mt Stirling aid station', day: 'sun', s: 420, e: 810, period: 'am', styles: ['feet', 'chat'], need: 4, have: 1,
+    perks: 'You work alongside the Aid Station Manager all morning. Bring a warm layer, it is a mountain', target: { pct: 100, by: '29 November' },
+    sees: { 45: 'around 9.30am', 36: 'around 9.30am', 22: 'around 10.30am' },
+    meal: { k: 'sun', text: 'Yes. A lunch pack comes up with the aid station supplies.' },
+    brief: { checkin: 'At the Mt Stirling aid station tent, 6.30am. Find Jo', pos: '6.45am, with tables up and bottles filled', bring: 'A warm layer and a rain jacket, it is a mountain. Hat, sunscreen and a water bottle',
+      doing: ['Fill water bottles and soft flasks', 'Hand out food and lollies', 'Cheer runners on and point them back onto the course'] } },
+  { id: 'mirimbah', loc: 'mirimbah', title: 'Mirimbah Park aid station', tn: 'Mirimbah Park team', short: 'Mirimbah Park', jn: 'at Mirimbah Park', aid: true, type: 'aid', ess: true, lead: null,
+    job: 'Fill bottles and hand out food to runners', place: 'Mirimbah Park aid station', day: 'sun', s: 450, e: 930, period: 'am', styles: ['feet', 'chat', 'quiet'], need: 2, have: 0,
+    perks: 'Public toilets at the park. Bring a camp chair', target: { pct: 100, by: '29 November' },
+    sees: { 45: 'around 12.30pm', 36: 'around 11.30am' },
+    meal: { k: 'sun', text: 'Yes. A lunch pack is dropped off mid morning.' },
+    brief: { checkin: 'At the Mirimbah Park aid station, by the public toilets, 7am', pos: '7.15am, with tables up and bottles filled', bring: 'A camp chair, hat, sunscreen, a warm layer and a water bottle',
+      doing: ['Fill water bottles and soft flasks', 'Hand out food and lollies', 'Cheer runners on and point them back onto the course'] } },
+  { id: 'crossing', loc: 'crossing', title: 'Mirimbah Road crossing', tn: 'road crossing team', short: 'the road crossing', jn: 'at the road crossing', type: 'marshal', ess: true, lead: null,
+    job: 'Course Marshal. Hold runners at the road crossing until it is safe to go', place: 'Mirimbah Road crossing, beside Mirimbah Park',
+    day: 'sun', s: 630, e: 930, period: 'mid', styles: ['feet', 'quiet'], need: 2, have: 2,
+    perks: 'You work in a pair. A calm, quiet spot and an important job. Bring a camp chair', target: { pct: 100, by: '29 November' },
+    sees: { 45: 'around 12.30pm', 36: 'around 11.30am' },
+    meal: { k: 'sun', text: 'Yes. A lunch pack is dropped off to you.' },
+    brief: { checkin: 'At the Mirimbah Park aid station, 10am. Then a short walk to the crossing', pos: '10.15am, at the crossing', bring: 'Hat, sunscreen, water, a camp chair and a warm layer. We give you a hi-vis vest',
+      doing: ['Watch for cars on Mirimbah Road', 'Hold runners until it is safe, then wave them across', 'Tell the Aid Station Manager next door if anything seems wrong'] } },
+  { id: 'kids', loc: 'village', title: 'Village Square: kids race cheering', tn: 'kids race cheer team', short: 'kids race cheering', jn: 'for kids race cheering', type: 'finish', ess: false, lead: null, finish: true,
+    job: 'Cheer on the kids race and the 5km runners', place: 'Village Square, by the start', day: 'sun', s: 570, e: 720, period: 'mid', styles: ['feet', 'chat'], need: 2, have: 1,
+    perks: 'Done by lunchtime. Cowbells supplied', target: { pct: 50, by: '29 November' },
+    meal: { k: null, text: 'No meal. You are done by lunchtime, and there is tea and coffee at Event HQ.' },
+    brief: { checkin: 'Event HQ at Village Square, 9.15am', pos: '9.30am, by the start', bring: 'Hat, sunscreen and your loudest voice',
+      doing: ['Cheer the 5km runners away at 10am', 'Line the kids course and make lots of noise for the 11am kids race', 'Hand out high fives'] } },
+  { id: 'medals', loc: 'village', title: 'Village Square: finish line medals', tn: 'finish medals team', short: 'finish medals', jn: 'for finish medals', type: 'finish', ess: false, finish: true,
     lead: { name: 'Deb', hello: "Best job at the event. Every single runner is happy to see you. Chairs for anyone who wants one." },
-    job: 'Hang finish medals around tired necks', place: 'Village Square, at the finish line', time: '10am to 2pm', period: 'mid', styles: ['sit', 'chat'], need: 3, have: 2,
-    perks: 'Chairs, shade and coffee close by', finish: true },
-  { id: 'food', loc: 'village', title: 'Village Square: finish line food', tn: 'finish food team', short: 'finish food', jn: 'for finish food', lead: null,
-    job: 'Hand out food and drinks to runners at the finish', place: 'Village Square, at the finish', time: '12pm to 4pm', period: 'pm', styles: ['feet', 'chat'], need: 3, have: 1,
-    perks: 'Right in the middle of the fun, with music', finish: true },
-  { id: 'kids', loc: 'village', title: 'Village Square: kids race cheering', tn: 'kids race cheer team', short: 'kids race cheering', jn: 'for kids race cheering', lead: null,
-    job: 'Cheer on the kids race and the 5km runners', place: 'Village Square, by the start', time: '9.30am to 12pm', period: 'mid', styles: ['feet', 'chat'], need: 2, have: 1,
-    perks: 'Done by lunchtime. Cowbells supplied', finish: true }
+    job: 'Hang finish medals around tired necks', place: 'Village Square, at the finish line', day: 'sun', s: 600, e: 840, period: 'mid', styles: ['sit', 'chat'], need: 3, have: 3,
+    perks: 'Chairs, shade and coffee close by', target: { pct: 75, by: '29 November' },
+    meal: { k: 'sun', text: 'Yes. Collect a lunch pack from Event HQ on your break.' },
+    brief: { checkin: 'Event HQ at Village Square, 9.45am. Find Deb', pos: '10am, at the finish line', bring: 'Hat, sunscreen and a water bottle',
+      doing: ['Hang a medal on every finisher', 'Point runners to the food and water', 'Chat and cheer. Chairs for anyone who wants one'] } },
+  { id: 'food', loc: 'village', title: 'Village Square: finish line food', tn: 'finish food team', short: 'finish food', jn: 'for finish food', type: 'finish', ess: true, lead: null, finish: true,
+    job: 'Hand out food and drinks to runners at the finish', place: 'Village Square, at the finish', day: 'sun', s: 720, e: 960, period: 'pm', styles: ['feet', 'chat'], need: 3, have: 1,
+    perks: 'Right in the middle of the fun, with music', target: { pct: 75, by: '22 November' },
+    meal: { k: 'sun', text: 'Yes. Collect a lunch pack from Event HQ before you start.' },
+    brief: { checkin: 'Event HQ at Village Square, 11.45am', pos: '12pm, at the finish food tables', bring: 'Hat, sunscreen and closed shoes',
+      doing: ['Hand out fruit, lollies and drinks', 'Keep the tables stocked and tidy', 'Smile at tired runners'] } },
+  { id: 'pack', loc: 'village', title: 'Village Square: pack-down', tn: 'pack-down team', short: 'pack-down', jn: 'for pack-down', type: 'setup', ess: false, lead: null,
+    job: 'Pack down the start and finish: fencing, flags, tables and the arch', place: 'Village Square, at the start and finish',
+    day: 'sun', s: 960, e: 1080, period: 'pm', styles: ['feet', 'chat'], need: 4, have: 0,
+    perks: 'Many hands make it quick. Done by 6pm', target: { pct: 50, by: '29 November' },
+    meal: { k: null, text: 'No meal, but plenty of leftover finish line food.' },
+    brief: { checkin: 'Event HQ at Village Square, 3.50pm', pos: '4pm, at the finish arch', bring: 'Sturdy shoes, gloves if you have them and a warm layer',
+      doing: ['Take down fencing, flags and the finish arch', 'Stack tables and chairs into the trailer', 'Pick up any rubbish so we leave the mountain clean'] } }
 ];
-groups.forEach(c => { c.offers = []; }); // ids of people who tapped "I could lead this"
+groups.forEach(c => { c.offers = []; c.wait = []; c.time = fmt(c.s) + ' to ' + fmt(c.e); }); // offers: ids of people who tapped "I could lead this". wait: the waitlist, in order.
+const byId = id => groups.find(c => c.id === id);
+const t0 = c => (c.day === 'sat' ? 0 : 1440) + c.s, t1 = c => (c.day === 'sat' ? 0 : 1440) + c.e;
+const sortT = a => a.slice().sort((x, y) => t0(x) - t0(y));
+const overlap = (a, b) => t0(a) < t1(b) && t0(b) < t1(a);
+const dayName = c => c.day === 'sat' ? 'Saturday' : 'Sunday';
+const whenTxt = c => `${DAYS[c.day]}, ${c.time}`;
+const TIGHT = 30; // minutes. Less than this between shifts at different places is flagged for the organisers.
+const gapMins = (a, b) => t0(b) >= t1(a) ? t0(b) - t1(a) : t0(a) - t1(b);
 // Everyone on a roster. src: ex (example), me (the demo volunteer), friend (someone she brings), phone (added by an organiser).
-// We only note whether a person has a mobile, never the number itself.
+// jobs: the shifts a person holds. Friends and children have host set and come to all of their host's shifts.
+// We only note whether a person has a mobile, never the number itself. flag: the organisers' private "talk first" flag.
 let uid = 0;
 const ppl = [];
-const addP = (name, gid, o) => { const p = Object.assign({ id: 'p' + (++uid), name, gid, mob: true, src: 'ex' }, o); ppl.push(p); return p; };
-groups.forEach(c => take(c.have).forEach(n => addP(n, c.id)));
+const addP = (name, jobs, o) => { const p = Object.assign({ id: 'p' + (++uid), name, jobs, mob: true, src: 'ex', shirt: null, flag: false, pull: {} }, o); ppl.push(p); return p; };
+const hostOf = p => p.host ? ppl.find(x => x.id === p.host) : p;
+const jobsOf = p => { const h = hostOf(p); return h ? h.jobs : []; };
+const onGroup = id => ppl.filter(p => jobsOf(p).includes(id));
+const waitOf = p => groups.filter(c => c.wait.includes(p.id));
+const party = p => [p, ...ppl.filter(x => x.host === p.id)];
+const spots = c => c.need - onGroup(c.id).length;
+// The first shift or waitlist place this person has that overlaps c in time. skip: a shift being swapped away.
+const clashWith = (p, c, skip) => [...jobsOf(p).map(byId), ...waitOf(hostOf(p))].find(x => x && x !== c && x.id !== skip && overlap(x, c));
+const tightWith = (p, c, skip) => jobsOf(p).map(byId).find(x => x !== c && x.id !== skip && x.loc !== c.loc && !overlap(x, c) && gapMins(x, c) < TIGHT);
+function tightPairs(p) {
+  const js = sortT(jobsOf(p).map(byId)), out = [];
+  for (let i = 1; i < js.length; i++) { const a = js[i - 1], b = js[i], g = t0(b) - t1(a); if (g >= 0 && g < TIGHT && a.loc !== b.loc) out.push({ a, b, g }); }
+  return out;
+}
+const SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'], exSizes = ['M', 'L', 'S', 'XL', 'M', '2XL', 'L', 'M', null, 'S'];
+groups.forEach(c => take(c.have).forEach(n => addP(n, [c.id], { shirt: exSizes[uid % exSizes.length] })));
+onGroup('crossing')[1].jobs.unshift('startm'); // example: the start line ends 10.15am and the road crossing starts 10.30am, a tight turnaround
+onGroup('kids')[0].jobs.push('food');           // example: two shifts at Village Square, back to back, which is fine
+onGroup('food')[0].flag = true;                 // example of the private flag
+byId('medals').wait.push(addP(take(1)[0], [], { shirt: 'M' }).id); // example: the medals job is full and has a waitlist
 const PAST = 24; // example number of past volunteers, for the demo
 
-const S = { view: 'vol', step: 'home', runner: null, when: null, style: null, pick: null, me: null, err: '', asked: false, mode: 'list', place: null,
-  from: 'mine', kind: null, ecEdit: false, d: {}, tv: 'roster', tmode: 'list', tplace: null, addGrp: null, mv: null, msg: null, log: [], sent: null, pre: new Set() };
-const app = document.getElementById('app'), heroEl = document.getElementById('hero');
+const S = { view: 'vol', step: 'home', runner: null, when: null, style: null, pick: null, pickWait: false, me: null, err: '', asked: null, mode: 'list', by: 'place', place: null,
+  from: 'mine', kind: null, ecEdit: false, d: {}, form: {}, terms: false, termsOpen: false, last: null, swapFrom: null, clash: null, brief: new Set(), late: false,
+  tv: 'roster', tmode: 'list', tplace: null, addGrp: null, mv: null, msg: null, log: [], sent: null, pre: new Set() };
+const app = document.getElementById('app'), heroEl = document.getElementById('hero'), demoEl = document.getElementById('demo');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const dv = id => esc(S.d[id] || '');
-const byId = id => groups.find(c => c.id === id);
-const onGroup = id => ppl.filter(p => p.gid === id);
-const spots = c => c.need - onGroup(c.id).length;
+const fv = (id, k) => esc(S.d[id] != null ? S.d[id] : (S.form[k] || ''));
 const meP = () => S.me && ppl.find(p => p.id === S.me.pid);
-const myGroup = () => { const p = meP(); return p && byId(p.gid); };
+const myJobs = () => { const p = meP(); return p ? sortT(p.jobs.map(byId)) : []; };
 const mates = () => S.me ? ppl.filter(p => p.host === S.me.pid) : [];
-const party = p => p.src === 'me' ? [p, ...mates()] : [p];
 const okMob = m => /^\+?\d{8,12}$/.test(m.replace(/\s/g, ''));
-const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
+const okMail = m => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);
+const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
 const vols = n => `${n} ${n === 1 ? 'volunteer' : 'volunteers'}`;
 const needWords = n => n > 0 ? `Needs ${n} more ${n === 1 ? 'volunteer' : 'volunteers'}` : 'Full';
 const andList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
@@ -329,15 +474,18 @@ const leadRole = c => c.aid ? 'Aid Station Manager' : 'contact on the day';
 const leadTitle = c => c.aid ? 'Aid Station Manager' : 'Contact on the day';
 const isMeLead = c => !!(S.me && c.lead && c.lead.pid === S.me.pid);
 const help = '<p class="help">Rather talk to a person? Ring us on <b>[phone]</b> and we will sort it out with you.</p>';
-const stepBar = (n, back) => `<div class="step"><button class="back" type="button" id="back" data-act="go" data-s="${back}">&larr; Back</button><span>Step ${n} of 5</span></div>`;
+const stepBar = (n, back) => `<div class="step"><button class="back" type="button" id="back" data-act="go" data-s="${back}">&larr; Back</button><span>Step ${n} of 7</span></div>`;
 const backBar = (to, label) => `<div class="step"><button class="back" type="button" id="back" data-act="go" data-s="${to}">&larr; ${label || 'Back'}</button></div>`;
 const big = (act, val, title, small) => `<button class="big" type="button" id="${act}-${val}" data-act="${act}" data-val="${val}">${title}${small ? `<small>${small}</small>` : ''}</button>`;
 const runnerName = () => esc(S.runner.name || 'your runner');
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const getThere = c => c.loc === 'village' ? 'Village Square, Summit Road, Mt Buller.' : 'Directions and parking come in your reminder text.';
+const sizeBtns = (act, now) => `<div class="sizes" role="group" aria-label="Shirt sizes">${SIZES.map(s => `<button class="size" type="button" id="${act}-${s}" data-act="${act}" data-val="${s}" aria-pressed="${now === s}">${s}</button>`).join('')}</div>`;
 
 function seeLine(c) {
   if (!S.runner) return '';
   const who = runnerName();
+  if (c.start && ['45', '36', '22', '5'].includes(S.runner.race)) return `<p class="see">You will see ${who} start.</p>`;
   if (c.finish) return `<p class="see">You will be at the finish when ${who} comes in.</p>`;
   const t = c.sees && c.sees[S.runner.race];
   return t ? `<p class="see">You will see ${who} come through ${t}. That is our best guess. Runners have their own ideas.</p>` : '';
@@ -359,18 +507,35 @@ function invite(c) {
   return done ? `<p class="see" id="offered-${c.id}" tabindex="-1">Thanks for offering to lead. ${S.me ? 'The' : 'Once you sign up, the'} SingleTrack team will be in touch for a chat. Nothing is set until then.</p>`
     : `<div class="invite"><p>This one needs someone to lead it. Done it before?</p><button class="smallbtn" type="button" id="offer-${c.id}" data-act="offer" data-val="${c.id}">I could lead this</button></div>`;
 }
+// The full job brief. On a card it opens with "Read about this job"; on "My volunteering" it is always open.
+const briefFacts = c => `<dt>Check in</dt><dd>${c.brief.checkin}</dd><dt>Be in position by</dt><dd>${c.brief.pos}</dd>
+  <dt>What you will do</dt><dd><ul class="do">${c.brief.doing.map(x => `<li>${x}</li>`).join('')}</ul></dd>
+  <dt>What to bring</dt><dd>${c.brief.bring}</dd><dt>Meal</dt><dd>${c.meal.text}</dd>`;
+function briefBlock(c, pre) {
+  const open = S.brief.has(c.id), id = (pre || '') + c.id;
+  return `<button class="smallbtn briefbtn" type="button" id="brief-${id}" data-act="brief" data-val="${c.id}" aria-expanded="${open}" aria-controls="brief-box-${id}">${open ? 'Hide the job brief' : 'Read about this job'}</button>
+    ${open ? `<div class="brief" id="brief-box-${id}"><span class="cap">Job brief (example details)</span><dl class="facts">${briefFacts(c)}<dt>Getting there</dt><dd>${getThere(c)}</dd></dl></div>` : ''}`;
+}
+const ttag = c => `<span class="ttag">${typeName(c)}</span>`;
+function clashNote(c) {
+  const p = meP(), x = byId(S.clash.with), held = jobsOf(p).includes(x.id), canSwap = held && !S.late && spots(c) >= party(p).length;
+  return `<div class="err" id="clash-${c.id}" tabindex="-1"><p>${held ? `You are already at ${x.title} from ${x.time} on ${dayName(x)}.` : `You are on the waitlist for ${x.title}, ${x.time} on ${dayName(x)}.`} This one is ${c.time}, so the two overlap. Nobody can be in two places at once!</p></div>
+    ${canSwap ? `<button class="plainbtn" type="button" id="swapto-${c.id}" data-act="swapto" data-val="${c.id}" data-from="${x.id}">Swap my ${x.short} shift for this one</button>` : ''}`;
+}
 function card(c) {
-  const n = spots(c), mine = myGroup() === c, gs = S.me ? party(meP()).length : 1;
+  const p = meP(), n = spots(c), gs = p ? party(p).length : 1, mine = p && jobsOf(p).includes(c.id), wl = p && c.wait.includes(p.id);
   let act;
-  if (mine) act = '<p class="see">This is your job.</p>';
-  else if (n <= 0) act = '<p class="left">This job is full</p>';
+  if (mine) act = '<p class="see">This is one of your shifts.</p>';
+  else if (wl) act = `<p class="see">You are number ${c.wait.indexOf(p.id) + 1} on the waitlist.</p>`;
+  else if (n <= 0) act = `<p class="left">This job is full</p><button class="plainbtn" type="button" id="wait-${c.id}" data-act="wait" data-val="${c.id}">Join the waitlist</button>`;
   else if (n < gs) act = `<p class="left">${needWords(n)}, not enough room for your group of ${gs}</p>`;
-  else act = `<p class="left">${needWords(n)}</p><button class="go" type="button" id="pick-${c.id}" data-act="pick" data-val="${c.id}">${S.me ? `Swap to ${c.short}` : `Count me in ${c.jn}`}</button>`;
-  return `<article class="jcard">
-    <div class="jhead"><h3>${c.title}</h3><p class="jobline">${c.job}</p></div>
+  else act = `<p class="left">${needWords(n)}</p><button class="go" type="button" id="pick-${c.id}" data-act="pick" data-val="${c.id}">${!p ? `Count me in ${c.jn}` : S.swapFrom ? `Swap to ${c.short}` : 'Add this shift'}</button>`;
+  return `<article class="jcard" id="card-${c.id}">
+    <div class="jhead">${ttag(c)}<h3>${c.title}</h3><p class="jobline">${c.job}</p></div>
     ${leadBlock(c)}
-    <dl class="facts"><dt>When</dt><dd>Sunday, ${c.time}</dd><dt>Where</dt><dd>${c.place}</dd><dt>Good to know</dt><dd>${c.perks}</dd></dl>
-    ${seeLine(c)}${act}${invite(c)}
+    <dl class="facts"><dt>When</dt><dd>${whenTxt(c)}</dd><dt>Where</dt><dd>${c.place}</dd><dt>Good to know</dt><dd>${c.perks}</dd></dl>
+    ${briefBlock(c)}
+    ${seeLine(c)}${act}${S.clash && S.clash.gid === c.id ? clashNote(c) : ''}${invite(c)}
   </article>`;
 }
 function matches() {
@@ -380,10 +545,16 @@ function matches() {
     if (S.when && S.when !== 'any' && c.period === S.when) s += 4;
     if (S.style && S.style !== 'any' && c.styles.includes(S.style)) s += 3;
     if (S.style === 'any') s += free * 3;
-    if (S.runner && (c.finish || (c.sees && c.sees[S.runner.race]))) s += 2;
+    if (S.runner && (c.finish || c.start || (c.sees && c.sees[S.runner.race]))) s += 2;
     return s;
   };
   return groups.filter(c => spots(c) > 0).sort((a, b) => score(b) - score(a)).slice(0, 3);
+}
+// Up to two more shifts that suit: room for the whole group, no clash, no tight dash between places. Essential jobs first.
+function more() {
+  const p = meP(), gs = party(p).length;
+  return groups.filter(c => !jobsOf(p).includes(c.id) && !c.wait.includes(p.id) && spots(c) >= gs && !clashWith(p, c) && !tightWith(p, c))
+    .sort((a, b) => (b.ess - a.ess) || (spots(b) / b.need - spots(a) / a.need) || (t0(a) - t0(b))).slice(0, 2);
 }
 
 /* ---- Map, shared by the volunteer view and the organiser view ---- */
@@ -394,8 +565,8 @@ const seg = (pre, mode, what) => `<div class="seg" role="group" aria-label="Show
     <button type="button" id="${pre}-map" data-act="${pre}" data-val="map" aria-pressed="${mode === 'map'}">Map</button></div>`;
 const pinBtn = (pl, act, on, inner, cls) => `<button type="button" class="pin${cls || ''}" id="pin-${pl.id}" data-act="${act}" data-val="${pl.id}" data-at="${pl.id}" aria-pressed="${on}"><span class="pn">${pl.short}</span>${inner}</button>`;
 function volPin(pl) {
-  const n = at(pl).reduce((a, c) => a + Math.max(0, spots(c)), 0), mine = myGroup() && myGroup().loc === pl.id;
-  return pinBtn(pl, 'place', S.place === pl.id, `<span class="ps${n ? '' : ' full'}">${n ? 'Needs ' + n + ' more' : 'Full'}</span>${mine ? '<span class="pp">Your job</span>' : ''}${passes(pl) ? `<span class="pp">&#9733; ${S.runner.name ? runnerName() : 'Your runner'} ${pl.id === 'village' ? 'finishes' : 'passes'}</span>` : ''}`);
+  const n = at(pl).reduce((a, c) => a + Math.max(0, spots(c)), 0), mine = myJobs().some(c => c.loc === pl.id);
+  return pinBtn(pl, 'place', S.place === pl.id, `<span class="ps${n ? '' : ' full'}">${n ? 'Needs ' + n + ' more' : 'Full'}</span>${mine ? '<span class="pp">Your shift</span>' : ''}${passes(pl) ? `<span class="pp">&#9733; ${S.runner.name ? runnerName() : 'Your runner'} ${pl.id === 'village' ? 'finishes' : 'passes'}</span>` : ''}`);
 }
 const gapAt = pl => at(pl).reduce((a, c) => a + Math.max(0, spots(c)), 0);
 function teamPin(pl) {
@@ -409,13 +580,13 @@ function volPlace() {
   if (!pl) return '<p class="tapnote">Tap a place on the map to see its jobs.</p>';
   const cs = at(pl);
   return `<section class="placebox" id="place-box" aria-labelledby="place-head"><h3 id="place-head">${pl.name}</h3><p class="sub">${pl.about}</p>
-    <p class="sub">${cs.length === 1 ? 'One job here.' : words[cs.length] + ' jobs here.'}</p></section>${cs.map(card).join('')}`;
+    <p class="sub">${cs.length === 1 ? 'One job here.' : words[cs.length] + ' jobs here.'}</p></section>${sortT(cs).map(card).join('')}`;
 }
 function teamPlace() {
   const pl = places.find(p => p.id === S.tplace);
   if (!pl) return '<p class="tapnote">Tap a place on the map to see its rosters.</p>';
   return `<section class="placebox" id="place-box" aria-labelledby="place-head"><h3 id="place-head">${pl.name}</h3><p class="sub">${pl.about}</p></section>
-    <div class="rgrid">${at(pl).map(rost).join('')}</div>`;
+    <div class="rgrid">${sortT(at(pl)).map(rost).join('')}</div>`;
 }
 function mapBlock(kind) {
   const team = kind === 'team';
@@ -495,6 +666,58 @@ const hero = () => `<section class="hero" aria-labelledby="hero-head"><div class
     <div class="ev"><img src="${BADGE}" alt="Mount Buller event badge, SingleTrack Running Wild" width="104" height="104"><div><b>Mt Buller SkyRun</b><span>Mount Buller, Victoria</span><span>Sunday 6 December 2026</span></div></div>
     <button class="go" type="button" id="start" data-act="go" data-s="who">Find me a job</button>
   </div><span class="slash" aria-hidden="true"></span></section>`;
+const bySeg = () => `<div class="byrow"><p class="q" id="by-q">Show the jobs by</p><div class="seg" role="group" aria-labelledby="by-q">${[['place', 'Place'], ['type', 'Job type'], ['time', 'Time']]
+  .map(([v, l]) => `<button type="button" id="by-${v}" data-act="by" data-val="${v}" aria-pressed="${S.by === v}">${l}</button>`).join('')}</div></div>`;
+function listBy() {
+  const sec = (id, head, cs) => cs.length ? `<section class="jgroup" aria-labelledby="gh-${id}"><h3 class="ghead" id="gh-${id}">${head}</h3>${cs.map(card).join('')}</section>` : '';
+  if (S.by === 'type') return TYPES.map(t => sec(t.id, t.name, sortT(groups.filter(c => c.type === t.id)))).join('');
+  if (S.by === 'time') return Object.keys(DAYS).map(d => sec(d, DAYS[d], sortT(groups.filter(c => c.day === d)))).join('');
+  return places.map(pl => sec(pl.id, pl.name, sortT(at(pl)))).join('');
+}
+// The email and text a new volunteer gets. The link to their page goes by email; the text is a summary.
+function sentNow(c, w) {
+  const n = esc(S.me.name), r = leadRole(c), pos = w ? c.wait.indexOf(S.me.pid) + 1 : 0;
+  const txtLead = c.lead ? `${esc(c.lead.name)} is your ${r}.` : `${KIM} from SingleTrack looks after you until your ${r} is confirmed.`;
+  return `<p class="cap">The email we send you now</p>
+    <div class="mail" id="mail-prev"><p class="mhead"><b>From:</b> SingleTrack Events<br><b>To:</b> ${esc(S.me.email)}<br><b>Subject:</b> ${w ? `You're on the waitlist: ${c.title}` : `You're in: ${c.title}, ${DAYS[c.day]}`}</p>
+      <p>Hi ${n}, thanks for putting your hand up! Tap the button to open your own page. This phone stays signed in after that, so there is no password to remember.</p>
+      <button class="linkbtn" type="button" id="open-link" data-act="go" data-s="mine">Open my page</button></div>
+    <p class="cap">And the text we send you</p>
+    <div class="txt" id="txt-prev">${w ? `SingleTrack: Hi ${n}, you're number ${pos} on the waitlist for ${c.title}, ${whenTxt(c)}. If a spot opens we will text you straight away.`
+      : `SingleTrack: Hi ${n}, you're in! ${c.title}, ${whenTxt(c)}. ${txtLead}`} We have emailed you a link to your page. Questions? Ring [phone].</div>`;
+}
+function offerCard(c) {
+  return `<article class="jcard" id="more-${c.id}"><div class="jhead">${ttag(c)}<h3>${c.title}</h3><p class="jobline">${c.job}</p></div>
+    <dl class="facts"><dt>When</dt><dd>${whenTxt(c)}</dd><dt>Where</dt><dd>${c.place}</dd></dl>
+    ${briefBlock(c, 'more-')}<p class="left">${needWords(spots(c))}</p>
+    <button class="go" type="button" id="more-add-${c.id}" data-act="pick" data-val="${c.id}">Yes, add this shift</button></article>`;
+}
+// One shift on "My volunteering", with its full brief and its own swap and pull out buttons.
+function myCard(c) {
+  const p = meP(), pull = p.pull[c.id], ask = S.asked === c.id, fr = mates(), me = isMeLead(c), contact = c.lead && !me ? esc(c.lead.name) : KIM;
+  let act;
+  if (pull) act = `<p class="note" id="pulled-${c.id}" tabindex="-1">You told ${KIM}, our Volunteer Coordinator, that you can't make this one. ${KIM} will find someone and be in touch. Thank you for telling us.</p>
+    <button class="plainbtn soft" type="button" id="undo-${c.id}" data-act="pullundo" data-val="${c.id}">Actually, I can still come</button>`;
+  else if (ask && !S.late) act = `<p class="err" id="leave-check-${c.id}" tabindex="-1">Sure you can't make it? The ${c.tn} will miss you, but no hard feelings.${fr.length ? ` ${andList(fr.map(x => esc(x.name)))} will come off this shift too.` : ''}</p>
+    <button class="go" type="button" id="leave-${c.id}" data-act="leave" data-val="${c.id}">Yes, take me off this shift</button><button class="plainbtn" type="button" id="keep-${c.id}" data-act="keep" data-val="${c.id}">No, I'm still coming</button>`;
+  else if (ask) act = `<div class="late" id="late-${c.id}" tabindex="-1"><p><b>It is less than a week to go</b>, so we need a person to find someone in your place. Tell ${KIM}, our Volunteer Coordinator, and ${KIM} will sort it out.</p>
+    <div class="field"><label for="why-${c.id}">What's happened? (optional)</label><textarea class="short" id="why-${c.id}">${dv('why-' + c.id)}</textarea><span class="why">Only if you want to say. It helps ${KIM} find the right person.</span></div>
+    <button class="go" type="button" id="tell-${c.id}" data-act="pullreq" data-val="${c.id}">Tell the Volunteer Coordinator</button><button class="plainbtn" type="button" id="keep-${c.id}" data-act="keep" data-val="${c.id}">Never mind, I'm still coming</button>
+    <p class="sub">Or ring us on [phone].</p></div>`;
+  else act = `${S.late ? `<p class="sub">It is less than a week to go, so changes go through ${KIM}, our Volunteer Coordinator.</p>` : ''}<div class="btns">${S.late ? '' : `<button class="plainbtn" type="button" id="swap-${c.id}" data-act="swap" data-val="${c.id}">Swap this shift</button>`}<button class="plainbtn soft" type="button" id="cant-${c.id}" data-act="ask" data-val="${c.id}">I can't make this one</button></div>`;
+  return `<article class="jcard" id="my-${c.id}">
+    <div class="jhead">${ttag(c)}<h3>${c.title}</h3><p class="jobline">${c.job}</p></div>
+    ${leadBlock(c)}
+    <dl class="facts"><dt>When</dt><dd>${whenTxt(c)}</dd><dt>Where</dt><dd>${c.place}</dd>${briefFacts(c)}<dt>Getting there</dt><dd>${getThere(c)}</dd><dt>Contact</dt><dd>Ring us on [phone] and we will put you through to ${contact}.</dd></dl>
+    ${seeLine(c)}${invite(c)}${act}
+  </article>`;
+}
+function runSheet(js) {
+  const p = meP(), tight = tightPairs(p);
+  return Object.keys(DAYS).map(d => { const ds = js.filter(c => c.day === d); if (!ds.length) return '';
+    return `<h3 class="dayhead" id="day-${d}">${DAYS[d]}</h3>` + ds.map((c, i) => { const t = i ? tight.find(x => x.b === c) : null;
+      return (t ? `<p class="note" id="tight-${c.id}">Only ${t.g} minutes to get from ${where(t.a)} to ${where(c)}. ${KIM}, our Volunteer Coordinator, will check this works for you.</p>` : '') + myCard(c); }).join(''); }).join('');
+}
 const screens = {
   home: () => { const open = groups.filter(c => spots(c) > 0).length; return `
     <p>Answer three easy questions and we will find you a job that suits you. It takes about two minutes and there is no password.</p>
@@ -521,11 +744,13 @@ const screens = {
       ${big('race', 'unsure', "I'm not sure")}
     </div>${help}`,
   when: () => `${stepBar(2, 'who')}
-    <h2>When are you free on Sunday?</h2>
+    <h2>When are you free?</h2>
+    <p class="sub">The races are on Sunday. Setting up is on Saturday afternoon.</p>
     <div class="choices">
-      ${big('when', 'am', 'Early morning', 'Starts at 7am or 7.30am')}
-      ${big('when', 'mid', 'Mid morning', 'Starts between 9.30am and 10.30am')}
-      ${big('when', 'pm', 'Middle of the day', 'Starts at 12pm')}
+      ${big('when', 'am', 'Sunday, early morning', 'Starts at 7am or 7.30am')}
+      ${big('when', 'mid', 'Sunday, mid morning', 'Starts between 9.30am and 10.30am')}
+      ${big('when', 'pm', 'Sunday, from lunchtime', 'Starts at 12pm or 4pm')}
+      ${big('when', 'sat', 'Saturday afternoon', 'Setting up, from 1pm')}
       ${big('when', 'any', 'Any time, I am yours')}
     </div>${help}`,
   style: () => `${stepBar(3, 'when')}
@@ -544,74 +769,91 @@ const screens = {
       : `<p class="sub">These three suit you best. Every job has a named person who looks after you on the day.</p>
     ${matches().map(card).join('')}
     <button class="plainbtn" type="button" id="see-all" data-act="go" data-s="all">Show me all the jobs</button>`}${help}`,
-  all: () => `${backBar(S.me ? 'mine' : S.style ? 'matches' : 'home', S.me ? 'Back to my page' : 'Back')}
-    <h2>${S.me ? 'Swap to another job' : 'Every place, every job'}</h2>
-    ${S.me && mates().length ? `<p class="sub">${andList(mates().map(p => esc(p.name)))} ${mates().length === 1 ? 'comes' : 'come'} with you, so you need a job with room for ${party(meP()).length}.</p>` : ''}
+  all: () => { const p = meP(), sf = S.swapFrom && byId(S.swapFrom); return `${backBar(p ? 'mine' : S.style ? 'matches' : 'home', p ? 'Back to my page' : 'Back')}
+    <h2>${sf ? `Swap your ${sf.short} shift` : p ? 'Pick another shift' : 'Every place, every job'}</h2>
+    ${sf ? '<p class="sub">Pick the job you would rather do. Your other shifts stay as they are.</p>' : p ? '<p class="sub">Your shifts so far are marked. Two shifts cannot overlap.</p>' : ''}
+    ${p && mates().length ? `<p class="sub">${andList(mates().map(x => esc(x.name)))} ${mates().length === 1 ? 'comes' : 'come'} with you, so you need a job with room for ${party(p).length}.</p>` : ''}
     ${seg('mode', S.mode, 'jobs')}
-    ${S.mode === 'map' ? mapBlock('vol') : groups.map(card).join('')}${help}`,
-  details: () => { const c = byId(S.pick); return `${stepBar(5, S.style ? 'matches' : 'all')}
+    ${S.mode === 'map' ? mapBlock('vol') : bySeg() + listBy()}${help}`; },
+  details: () => { const c = byId(S.pick), w = S.pickWait; return `${stepBar(5, S.style ? 'matches' : 'all')}
     <h2>Nearly there. Who are you?</h2>
-    <p class="sub">You are joining the ${c.tn} on Sunday, ${c.time}. ${c.job}.</p>
+    <p class="sub">${w ? `You are joining the waitlist for the ${c.tn}, ${whenTxt(c)}.` : `You are joining the ${c.tn} on ${whenTxt(c)}. ${c.job}.`}</p>
     ${S.err ? `<p class="err" role="alert">${S.err}</p>` : ''}
-    <div class="field"><label for="first-name">Your first name</label><input type="text" id="first-name" autocomplete="given-name" placeholder="Margaret" value="${dv('first-name')}"><span class="why">So ${c.lead ? esc(c.lead.name) : 'the team'} knows what to call you.</span></div>
-    <div class="field"><label for="mobile">Your mobile number</label><input type="tel" id="mobile" autocomplete="tel" placeholder="04" value="${dv('mobile')}"><span class="why">We text your details and a reminder. The text has your own link to get back in. No password.</span></div>
-    <div class="field"><label for="ec">Someone we can ring for you on the day</label><input type="text" id="ec" autocomplete="off" placeholder="Name and number" value="${dv('ec')}"><span class="why">Only used if you need help. You can add this later.</span></div>
-    <button class="go" type="button" id="join" data-act="join">Count me in</button>${help}`; },
-  done: () => { const c = myGroup(), n = esc(S.me.name), r = leadRole(c);
+    <div class="field"><label for="first-name">Your first name</label><input type="text" id="first-name" autocomplete="given-name" placeholder="Margaret" value="${fv('first-name', 'name')}"><span class="why">So ${c.lead ? esc(c.lead.name) : 'the team'} knows what to call you.</span></div>
+    <div class="field"><label for="mobile">Your mobile number</label><input type="tel" id="mobile" autocomplete="tel" placeholder="04" value="${fv('mobile', 'mob')}"><span class="why">We text your confirmation, a reminder the day before and any news on the day.</span></div>
+    <div class="field"><label for="email">Your email</label><input type="email" id="email" autocomplete="email" placeholder="you@example.com" value="${fv('email', 'email')}"><span class="why">We email you a link to your own page. Tap it once and this phone stays signed in. No password, ever.</span></div>
+    <button class="go" type="button" id="details-next" data-act="details">Next</button>${help}`; },
+  shirt: () => `${stepBar(6, 'details')}
+    <h2>What size shirt?</h2>
+    <p class="sub">Every volunteer gets a shirt to wear on the day. Tap your size.</p>
+    ${sizeBtns('shirt', S.form.shirt)}
+    <button class="big" type="button" id="shirt-later" data-act="shirt" data-val="later" aria-pressed="${S.form.shirt === 'later'}">Not sure, tell me later<small>We will ask again closer to the day.</small></button>${help}`,
+  check: () => { const c = byId(S.pick), w = S.pickWait, f = S.form, sz = f.shirt && f.shirt !== 'later' ? f.shirt : 'Not sure yet';
+    return `${stepBar(7, 'shirt')}
+    <h2>Check and say yes</h2>
+    <div class="said" id="check-job"><span class="cap">${w ? 'You are joining the waitlist for' : 'You are saying yes to'}</span><p><b>${c.title}</b></p><p>${c.job}.</p><p>${whenTxt(c)}.</p><p>${c.place}.</p></div>
+    <div class="said" id="check-you"><span class="cap">Your details</span><p>${esc(f.name)}</p><p>${esc(f.mob)}</p><p class="wrap">${esc(f.email)}</p><p>Shirt: ${sz}</p>
+      <button class="smallbtn" type="button" id="check-change" data-act="go" data-s="details">Change my details</button></div>
+    ${S.err ? `<p class="err" role="alert">${S.err}</p>` : ''}
+    <label class="tick" for="terms"><input type="checkbox" id="terms"${S.terms ? ' checked' : ''}><span>I agree to the volunteer terms</span></label>
+    <button class="linkish" type="button" id="terms-read" data-act="terms" aria-expanded="${S.termsOpen}" aria-controls="terms-box">${S.termsOpen ? 'Hide the terms' : 'Read them'}</button>
+    ${S.termsOpen ? `<section class="box" id="terms-box" aria-labelledby="terms-head"><h3 id="terms-head">Volunteer terms</h3><p>The real volunteer terms will go here, in plain words, before this page goes live.</p><p class="sub">This is a placeholder for the demo.</p></section>` : ''}
+    <button class="go" type="button" id="join" data-act="join">${w ? 'Join the waitlist' : 'Count me in'}</button>${help}`; },
+  done: () => { const c = byId(S.last.gid), n = esc(S.me.name), w = S.last.wait, r = leadRole(c), p = meP(), offers = more(), js = myJobs();
     const looks = c.lead ? `${esc(c.lead.name)}, your ${r}, looks after you on the day.` : `${KIM}, our Volunteer Coordinator, looks after you until your ${r} is confirmed.`;
-    const txtLead = c.lead ? `${esc(c.lead.name)} is your ${r}.` : `${KIM} from SingleTrack looks after you until your ${r} is confirmed, and we will text you then.`;
+    const head = w ? `You're on the list, <em>${n}!</em>` : S.last.first ? `You're in, <em>${n}!</em>` : `One more. Thanks, <em>${n}!</em>`;
     return `
     <div class="cele"><span class="slash" aria-hidden="true"></span>
-      <div class="cele-row"><img src="${BADGE}" alt="Mount Buller event badge" width="88" height="88"><h1>You're in, <em>${n}!</em></h1></div></div>
-    <p>Legend. The ${c.tn} just got a whole lot better.</p>
-    <div class="said"><span class="cap">You said yes to</span><p><b>${c.title}</b></p><p>${c.job}.</p><p>Sunday 6 December 2026, ${c.time}.</p><p>${c.place}.</p><p id="done-lead">${looks}</p></div>
-    <p class="cap">The text we send you now</p>
-    <div class="txt">SingleTrack: Hi ${n}, you're in! ${c.title}, Sunday 6 December, ${c.time}. ${txtLead} Your page is here, no password needed. Need to change something? Use your link or ring [phone].<button class="linkbtn" type="button" id="open-link" data-act="go" data-s="mine">Open my link</button></div>
-    <p class="sub">Your link opens your own page. Everything about your day is there, and you can change your mind any time.</p>
-    <button class="plainbtn" type="button" id="bring" data-act="bring">Bring someone along</button>
+      <div class="cele-row"><img src="${BADGE}" alt="Mount Buller event badge" width="88" height="88"><h1>${head}</h1></div></div>
+    <p>${w ? 'It is a popular job. Thanks for waiting in line.' : `Legend. The ${c.tn} just got a whole lot better.`}</p>
+    <div class="said"><span class="cap">${w ? 'You joined the waitlist for' : 'You said yes to'}</span><p><b>${c.title}</b></p><p>${c.job}.</p><p>${whenTxt(c)}.</p><p>${c.place}.</p>
+      ${w ? `<p id="done-wait"><b>You are number ${c.wait.indexOf(p.id) + 1} in line.</b> If a spot opens, we will text you straight away.</p>` : `<p id="done-lead">${looks}</p>`}</div>
+    ${S.last.first ? sentNow(c, w) : '<p class="sub" id="done-sent">We have sent you the details by text and email. They are on your page too.</p>'}
+    ${offers.length ? `<section class="box" id="one-more" aria-labelledby="more-head"><h3 id="more-head">Could you do one more?</h3>
+      <p>${offers.length === 1 ? 'This one does' : 'These do'} not clash with ${js.length ? 'your ' + (js.length === 1 ? 'shift' : 'shifts') : 'your waitlist place'}. No pressure at all.</p>
+      ${offers.map(offerCard).join('')}
+      <button class="plainbtn" type="button" id="no-more" data-act="go" data-s="mine">No thanks, that's plenty</button></section>`
+      : '<button class="plainbtn" type="button" id="to-mine" data-act="go" data-s="mine">Go to my page</button>'}
+    ${js.length ? '<button class="plainbtn soft" type="button" id="bring" data-act="bring">Bring someone along</button>' : ''}
     <button class="plainbtn soft" type="button" id="see-team" data-act="view" data-v="team">See what the organisers see</button>${help}`; },
-  mine: () => { const c = myGroup(), n = esc(S.me.name), fr = mates(), pl = places.find(p => p.id === c.loc), r = leadRole(c), me = isMeLead(c);
-    const getThere = c.loc === 'village' ? 'Village Square, Summit Road, Mt Buller.' : 'Directions and parking come in your reminder text.';
-    const contact = c.lead && !me ? esc(c.lead.name) : KIM;
-    const day = me ? `Race day. You lead the ${c.tn} at ${pl.name}.` : c.lead ? `Race day. Find ${esc(c.lead.name)} at ${pl.name}.` : `Race day. Head to ${pl.name}. Your ${r} will meet you there.`;
+  mine: () => { const p = meP(), n = esc(S.me.name), js = myJobs(), ws = waitOf(p), fr = mates(), nolead = js.filter(c => !c.lead);
+    const dayLines = Object.keys(DAYS).filter(d => js.some(c => c.day === d)).map(d => `<li><b>${DAYS[d]}</b><span>${d === 'sat' ? 'Set-up day.' : 'Race day.'} ${js.filter(c => c.day === d).map(c => `${c.time}, ${c.title}.`).join(' ')}</span></li>`).join('');
     return `<div class="mine-head"><span class="tag"><span>${n}'s page</span></span><h2>My volunteering</h2>
-      <p>This link is yours, ${n}. It opens straight to your page, no password needed. Keep the text so you can come back any time.</p></div>
-    ${S.me.moved ? `<p class="note" id="moved-note">Event HQ moved you to ${c.title}. If that does not suit, ring us on [phone].</p>` : ''}
-    <article class="jcard" id="my-job">
-      <div class="jhead"><h3>${c.title}</h3><p class="jobline">${c.job}</p></div>
-      ${leadBlock(c)}
-      <dl class="facts"><dt>When</dt><dd>Sunday 6 December 2026, ${c.time}</dd><dt>Where</dt><dd>${c.place}</dd><dt>Getting there</dt><dd>${getThere}</dd><dt>Bring</dt><dd>Hat, water bottle, a warm layer and a smile</dd><dt>Contact</dt><dd>Ring us on [phone] and we will put you through to ${contact}.</dd></dl>
-      ${seeLine(c)}${invite(c)}
-    </article>
-    <section class="box" aria-labelledby="next-head"><h3 id="next-head">What happens next</h3>
-      <ol class="tl"><li class="done"><b>Now</b><span>Your confirmation text, with this link. Sent.</span></li>
-        ${c.lead ? '' : `<li id="tl-lead"><b>As soon as we know</b><span>A text to tell you who your ${r} is.</span></li>`}
-        <li><b>29 November</b><span>A reminder text, one week before.</span></li>
-        <li><b>5 December</b><span>A reminder text the day before, with directions and parking.</span></li>
-        <li><b>Sunday 6 December</b><span>${day}</span></li></ol></section>
+      <p>You opened this from the link in your email. This phone stays signed in now, so you can come back any time. No password.</p></div>
+    ${S.me.note ? `<p class="note" id="me-note">${S.me.note}</p>` : ''}
+    ${js.length ? `<p class="cap" id="rs-cap">Your run sheet, in time order</p>${runSheet(js)}`
+      : `<section class="box" id="no-shifts"><h3>No shifts right now</h3><p>${ws.length ? 'You are on a waitlist. You could pick a shift as well while you wait.' : 'Pick a job any time. We would love to have you.'}</p></section>`}
+    <button class="plainbtn" type="button" id="add-shift" data-act="go" data-s="all">${js.length ? 'Add another shift' : 'Find me a job'}</button>
+    ${ws.length ? `<section class="box" aria-labelledby="wl-head"><h3 id="wl-head">Waitlist</h3><ul class="friends" id="wait-list">${ws.map(c => `<li><span><b>${c.title}</b><small>${whenTxt(c)}</small><span class="wpos" id="pos-${c.id}">You are number ${c.wait.indexOf(p.id) + 1} in line. If a spot opens, we will text you.</span></span><button class="smallbtn" type="button" id="unwait-${c.id}" data-act="unwait" data-val="${c.id}">Take me off</button></li>`).join('')}</ul></section>` : ''}
+    ${js.length ? `<section class="box" aria-labelledby="next-head"><h3 id="next-head">What happens next</h3>
+      <ol class="tl"><li class="done"><b>Now</b><span>Your confirmation email, with the link to this page, and a text. Sent.</span></li>
+        ${nolead.length ? `<li id="tl-lead"><b>As soon as we know</b><span>A text to tell you who looks after ${nolead.length === 1 ? `the ${nolead[0].tn}` : 'your shifts'}.</span></li>` : ''}
+        <li${S.late ? ' class="done"' : ''}><b>29 November</b><span>A reminder text and email, one week before.${S.late ? ' Sent.' : ''}</span></li>
+        <li><b>The day before</b><span>A reminder text with directions and parking.</span></li>
+        ${dayLines}</ol></section>` : ''}
+    <section class="box" aria-labelledby="shirt-head"><h3 id="shirt-head">Your shirt</h3>
+      <p id="shirt-now">${p.shirt ? `Size ${p.shirt}.` : 'Not sure yet. We will ask again closer to the day.'} Tap to change.</p>${sizeBtns('myshirt', p.shirt)}</section>
     <section class="box" aria-labelledby="ec-head"><h3 id="ec-head">Someone we can ring for you</h3>
-      <p class="sub">Only used if you need help on the day.</p>
+      <p class="sub">Only used if you need help on the day. You do not have to add anyone.</p>
       ${S.me.ec && !S.ecEdit ? `<p class="saved" id="ec-saved"><b>Saved:</b> ${esc(S.me.ec)}</p><button class="smallbtn" type="button" id="ec-change" data-act="ecedit">Change</button>`
         : `${S.err ? `<p class="err" role="alert">${S.err}</p>` : ''}<div class="field"><label for="ec2">Their name and number</label><input type="text" id="ec2" autocomplete="off" placeholder="Name and number" value="${esc(S.d.ec2 != null ? S.d.ec2 : S.me.ec || '')}"></div>
         <button class="plainbtn" type="button" id="ec-save" data-act="ecsave">Save</button>`}</section>
-    <section class="box" aria-labelledby="fr-head"><h3 id="fr-head">Coming with you</h3>
-      ${fr.length ? `<ul class="friends" id="friend-list">${fr.map(p => `<li><span><b>${esc(p.name)}</b><small>${p.kid ? 'Under 18, stays with you' : 'Grown-up'}${p.mob ? ', gets their own texts' : ''}</small></span><button class="smallbtn" type="button" id="rm-${p.id}" data-act="unfriend" data-val="${p.id}">Remove</button></li>`).join('')}</ul>`
+    ${js.length ? `<section class="box" aria-labelledby="fr-head"><h3 id="fr-head">Coming with you</h3>
+      ${fr.length ? `<p class="sub">They come to all your shifts with you.</p><ul class="friends" id="friend-list">${fr.map(x => `<li><span><b>${esc(x.name)}</b><small>${x.kid ? 'Under 18, stays with you' : 'Grown-up'}${x.mob ? ', gets their own texts' : ''}</small></span><button class="smallbtn" type="button" id="rm-${x.id}" data-act="unfriend" data-val="${x.id}">Remove</button></li>`).join('')}</ul>`
         : '<p class="sub">Nobody yet. Friends and family are welcome to join you.</p>'}
-      <button class="plainbtn" type="button" id="bring" data-act="bring">Bring someone along</button></section>
-    ${S.asked ? `<p class="err" id="leave-check">Sure you can't make it? The ${c.tn} will miss you, but no hard feelings.${fr.length ? ` ${andList(fr.map(p => esc(p.name)))} will come off the roster too.` : ''}</p><button class="go" type="button" id="leave" data-act="leave">Yes, take me off the roster</button><button class="plainbtn" type="button" id="keep" data-act="keep">No, I'm still coming</button>`
-      : `<div class="btns"><button class="plainbtn" type="button" id="swap" data-act="go" data-s="all">Swap to a different job</button><button class="plainbtn soft" type="button" id="cant" data-act="ask">I can't make it</button></div>`}
+      <button class="plainbtn" type="button" id="bring" data-act="bring">Bring someone along</button></section>` : ''}
     <button class="plainbtn soft" type="button" id="see-team" data-act="view" data-v="team">See what the organisers see</button>${help}`; },
-  bring: () => { const c = myGroup(), n = spots(c), gs = party(meP()).length, pl = places.find(p => p.id === c.loc);
-    if (n < 1) { const alt = groups.filter(x => x !== c && x.loc === c.loc && spots(x) >= gs + 1);
-      return `${backBar(S.from)}<h2>The ${c.tn} is full</h2>
-      <p>Sorry, the ${c.tn} has no room for one more now. Good problem to have!</p>
-      ${alt.length ? `<p>These jobs at ${pl.name} have room for all of you. Swap first, then bring them along.</p>${alt.map(card).join('')}`
-        : `<p>No other job at ${pl.name} has room for all of you. You could all swap to a job somewhere else, then bring them along.</p>`}
+  bring: () => { const js = myJobs(), p = meP(), gs = party(p).length, f = S.swapFrom && byId(S.swapFrom);
+    if (f) { const pl = places.find(x => x.id === f.loc), alt = groups.filter(x => !js.includes(x) && x.loc === f.loc && spots(x) >= gs + 1 && !clashWith(p, x, f.id));
+      return `${backBar(S.from)}<h2>Your ${f.short} shift is full</h2>
+      <p>Sorry, the ${f.tn} has no room for one more now. Good problem to have!${js.length > 1 ? ' Whoever you bring comes to all your shifts, so each one needs room.' : ''}</p>
+      ${alt.length ? `<p>These jobs at ${pl.name} have room for all of you. Swap your ${f.short} shift first, then bring them along.</p>${alt.map(card).join('')}`
+        : `<p>No other job at ${pl.name} has room for all of you. You could swap your ${f.short} shift for a job somewhere else, then bring them along.</p>`}
       <button class="plainbtn" type="button" id="full-list" data-act="swapmode" data-val="list">Show me all the jobs</button>
       <button class="plainbtn" type="button" id="full-map" data-act="swapmode" data-val="map">Show me the map</button>${help}`; }
-    const kid = S.kind === 'child';
+    const n = Math.min(...js.map(spots)), kid = S.kind === 'child', c = js[0], one = js.length === 1;
     return `${backBar(S.from)}<h2>Bring someone along</h2>
-    <p class="sub">They join the ${c.tn} with you. ${n === 1 ? 'There is room for one more.' : `There is room for ${(words[n] || n).toString().toLowerCase()} more.`}</p>
+    <p class="sub">They come with you to ${one ? `the ${c.tn}` : `all ${words[js.length].toLowerCase()} of your shifts`}. ${n === 1 ? 'There is room for one more.' : `There is room for ${(words[n] || n).toString().toLowerCase()} more.`}</p>
     <p class="q" id="kind-q">Is it a grown-up or a child?</p>
     <div class="choices" role="group" aria-labelledby="kind-q">
       <button class="big" type="button" id="kind-adult" data-act="kind" data-val="adult" aria-pressed="${S.kind === 'adult'}">A grown-up<small>18 or over</small></button>
@@ -621,103 +863,157 @@ const screens = {
     <div class="field"><label for="fr-name">Their first name</label><input type="text" id="fr-name" autocomplete="off" value="${dv('fr-name')}"><span class="why">So ${c.lead && !isMeLead(c) ? esc(c.lead.name) : 'the team'} knows who is coming.</span></div>
     ${kid ? '<p class="note">Under 18s volunteer alongside the parent or guardian who signed them up. They stay with you all day.</p>'
       : `<div class="field"><label for="fr-mob">Their mobile (optional)</label><input type="tel" id="fr-mob" autocomplete="off" placeholder="04" value="${dv('fr-mob')}"><span class="why">So we can text them their own details. Leave it blank and we will text you instead.</span></div>`}
-    <button class="go" type="button" id="fr-add" data-act="addfriend">Add them to the ${c.tn}</button>`}${help}`; },
+    <button class="go" type="button" id="fr-add" data-act="addfriend">${one ? `Add them to the ${c.tn}` : 'Add them to my shifts'}</button>`}${help}`; },
   gone: () => `<h2>No worries. You're off the roster.</h2><p>Thanks for letting us know early. It gives us time to find someone else. We would love to see you at the next one.</p>
     <button class="go" type="button" id="restart" data-act="go" data-s="home">Start again</button>${help}`
 };
 
 /* ---- Organiser view ---- */
-function chip(p) {
-  const g = party(p), label = g.map((x, i) => esc(x.name) + (i === 0 && x.src === 'me' ? ' (new)' : '')).join(' + '), c = byId(p.gid);
-  return `<button type="button" class="chip${p.src === 'me' ? ' new' : ''}" id="mv-${p.id}" data-act="tmove" data-val="${p.id}">${label}${c.lead && c.lead.pid === p.id ? '<small>lead</small>' : ''}${p.src === 'phone' ? '<small>added by phone</small>' : ''}<span class="mv">Move</span></button>`;
+const pulled = c => onGroup(c.id).filter(p => !p.host && p.pull[c.id]);
+const short = c => Math.max(0, spots(c)) + pulled(c).reduce((a, p) => a + party(p).length, 0);
+const fillPct = c => Math.round(onGroup(c.id).length / c.need * 100);
+const onTrack = c => fillPct(c) >= c.target.pct;
+function chip(p, c) {
+  const g = party(p), label = g.map((x, i) => esc(x.name) + (i === 0 && x.src === 'me' ? ' (new)' : '')).join(' + ');
+  const tags = [c.lead && c.lead.pid === p.id ? 'lead' : '', p.src === 'phone' ? 'added by phone' : '', p.pull[c.id] ? 'asked to pull out' : '',
+    tightPairs(p).some(t => t.a === c || t.b === c) ? 'tight turnaround' : '', p.flag ? 'talk to Kim first' : ''].filter(Boolean);
+  return `<button type="button" class="chip${p.src === 'me' ? ' new' : ''}" id="mv-${c.id}-${p.id}" data-act="tmove" data-val="${p.id}" data-g="${c.id}">${label}${tags.map(t => `<small>${t}</small>`).join('')}<span class="mv">Change</span></button>`;
 }
 function rost(c) {
-  const ps = onGroup(c.id), gap = c.need - ps.length;
-  const off = c.offers.map(id => ppl.find(p => p.id === id)).filter(Boolean), here = off.filter(p => p.gid === c.id);
+  const ps = onGroup(c.id), gap = c.need - ps.length, pl = pulled(c), sh = short(c), pct = fillPct(c), ok = onTrack(c);
+  const off = c.offers.map(id => ppl.find(p => p.id === id)).filter(Boolean), here = off.filter(p => jobsOf(p).includes(c.id));
   const state = c.lead ? `<p class="lstate" id="lead-${c.id}">${leadTitle(c)}: ${esc(c.lead.name)}</p>`
-    : `<p class="lstate none" id="lead-${c.id}">No lead yet</p>${off.length ? `<p class="offer" id="offers-${c.id}">Offered to lead: ${andList(off.map(p => esc(p.name) + (p.gid === c.id ? '' : ` (signed up for the ${byId(p.gid).tn})`)))}</p>` : ''}`;
-  return `<div class="rost${gap >= 2 ? ' need' : ''}" id="rost-${c.id}">
+    : `<p class="lstate none" id="lead-${c.id}">No lead yet</p>${off.length ? `<p class="offer" id="offers-${c.id}">Offered to lead: ${andList(off.map(p => esc(p.name) + (jobsOf(p).includes(c.id) ? '' : ` (on other shifts)`)))}</p>` : ''}`;
+  const tight = ps.filter(p => !p.host).flatMap(p => tightPairs(p).filter(t => t.a === c || t.b === c).map(t => `<p class="flagline">Tight turnaround: ${esc(p.name)} has ${t.g} minutes between ${t.a.title} (ends ${fmt(t.a.e)}) and ${t.b.title} (starts ${fmt(t.b.s)}).</p>`)).join('');
+  const pulls = pl.map(p => `<div class="pullbox" id="pull-${c.id}-${p.id}"><p><b>${esc(p.name)} asked to pull out. Needs a refill.</b> ${p.pull[c.id].why ? `&ldquo;${esc(p.pull[c.id].why)}&rdquo;` : 'No reason given.'}</p>
+    <div class="ract"><button type="button" id="pulloff-${c.id}-${p.id}" data-act="tpulloff" data-val="${p.id}" data-g="${c.id}">Take ${esc(p.name)} off this shift</button></div></div>`).join('');
+  const wl = c.wait.map(id => ppl.find(p => p.id === id)).filter(Boolean), next = gap > 0 && wl.find(p => spots(c) >= party(p).length && !clashWith(p, c));
+  const sort = c.ess && sh > 0 ? ' need' : '';
+  return `<div class="rost${sort}" id="rost-${c.id}">
     <div class="rhead"><h3>${c.title}</h3><span class="pill ${gap >= 2 ? 'need' : gap ? 'some' : 'ok'}" id="gap-${c.id}">${gap ? 'Needs ' + gap + ' more' : 'Full'}</span></div>
-    <p class="sub">${c.job}. Sunday ${c.time}. ${ps.length} of ${c.need} filled.</p>
+    <div class="tagrow"><span class="pill ${c.ess ? 'ess' : 'nice'}" id="ess-${c.id}">${c.ess ? 'Essential' : 'Nice to have'}</span><span class="pill">${typeName(c)}</span>${pl.length ? `<span class="pill need" id="refill-${c.id}">${pl.length} to refill</span>` : ''}</div>
+    <p class="sub">${c.job}. ${whenTxt(c)}. ${ps.length} of ${c.need} filled.</p>
+    <p class="tgtline" id="tgt-${c.id}">Target: ${c.target.pct}% full by ${c.target.by}. Now ${pct}%. <b class="${ok ? 'on' : 'behind'}">${ok ? 'On track' : 'Behind'}</b></p>
+    <div class="meter" role="img" aria-label="${ps.length} of ${c.need} filled, target ${c.target.pct}%"><i style="width:${Math.min(100, ps.length / c.need * 100)}%"></i><span class="tg" style="left:calc(${c.target.pct}% - 3px)"></span></div>
     ${state}
-    <div class="meter" role="img" aria-label="${ps.length} of ${c.need} filled"><i style="width:${Math.min(100, ps.length / c.need * 100)}%"></i></div>
-    <div class="names">${ps.filter(p => !p.host).map(chip).join('')}${Array.from({ length: Math.max(0, gap) }, () => '<span class="gap">open</span>').join('')}</div>
-    <div class="ract">${c.lead ? '' : here.map(p => `<button type="button" id="confirm-${c.id}-${p.id}" data-act="mklead" data-val="${c.id}" data-pid="${p.id}">Confirm ${esc(p.name)} as lead</button>`).join('')}<button type="button" id="msg-${c.id}" data-act="tmsg" data-val="${c.id}">Message this team</button>${gap >= 2 ? `<button type="button" id="past-${c.id}" data-act="tpast" data-val="${c.id}">Ask past volunteers</button>` : ''}</div>
+    <div class="names">${ps.filter(p => !p.host).map(p => chip(p, c)).join('')}${Array.from({ length: Math.max(0, gap) }, () => '<span class="gap">open</span>').join('')}</div>
+    ${tight}${pulls}
+    ${wl.length ? `<p class="wline" id="twait-${c.id}"><b>Waitlist:</b> ${wl.map((p, i) => `${i + 1}. ${esc(p.name)}${p.src === 'me' ? ' (new)' : ''}`).join(', ')}</p>` : ''}
+    <div class="ract">${next ? `<button type="button" id="toffer-${c.id}" data-act="toffer" data-val="${c.id}">Offer the spot to ${esc(next.name)}</button>` : ''}${c.lead ? '' : here.map(p => `<button type="button" id="confirm-${c.id}-${p.id}" data-act="mklead" data-val="${c.id}" data-pid="${p.id}">Confirm ${esc(p.name)} as lead</button>`).join('')}<button type="button" id="msg-${c.id}" data-act="tmsg" data-val="${c.id}">Message this team</button>${gap >= 2 ? `<button type="button" id="past-${c.id}" data-act="tpast" data-val="${c.id}">Ask past volunteers</button>` : ''}</div>
   </div>`;
 }
 const tback = '<div class="step"><button class="back" type="button" id="t-back" data-act="tv" data-val="roster">&larr; Back to the roster</button></div>';
 function totals() {
-  const filled = ppl.length, need = groups.reduce((a, c) => a + c.need, 0);
-  return { filled, need, short: groups.filter(c => spots(c) >= 2).length, nolead: groups.filter(c => !c.lead).length, fresh: ppl.filter(p => p.src !== 'ex').length };
+  const filled = groups.reduce((a, c) => a + onGroup(c.id).length, 0), need = groups.reduce((a, c) => a + c.need, 0);
+  return { filled, need, short: groups.filter(c => spots(c) >= 2).length, nolead: groups.filter(c => !c.lead).length, fresh: ppl.filter(p => p.src !== 'ex').length,
+    behind: groups.filter(c => !onTrack(c)).length, pulls: groups.reduce((a, c) => a + pulled(c).length, 0),
+    tight: ppl.reduce((a, p) => a + (p.host ? 0 : tightPairs(p).length), 0), waiting: groups.reduce((a, c) => a + c.wait.length, 0) };
 }
+// Shirts: one per person on the roster, friends and children included. Meals: one per person per meal.
+function counts() {
+  const on = ppl.filter(p => jobsOf(p).length), sz = s => on.filter(p => p.shirt === s).length;
+  const meal = k => on.filter(p => jobsOf(p).some(j => byId(j).meal.k === k)).length;
+  return `<section class="box" id="counts" aria-labelledby="counts-head"><h3 id="counts-head">Shirts and meals</h3>
+    <div class="cgrid"><div><p class="cap">Shirts by size</p><div class="cells" id="shirt-counts">${SIZES.map(s => `<span><b>${sz(s)}</b>${s}</span>`).join('')}<span class="wide"><b>${on.filter(p => !p.shirt).length}</b>Not sure yet</span></div></div>
+    <div><p class="cap">Meals needed</p><div class="cells" id="meal-counts">${Object.keys(MEALS).map(k => `<span class="wide"><b>${meal(k)}</b>${MEALS[k]}</span>`).join('')}</div></div></div>
+    <p class="sub">Counts everyone on the roster, including friends and children who come along. One meal per person per day.</p></section>`;
+}
+const toBtn = (v, l) => `<button type="button" id="to-${v.replace(':', '-')}" data-act="msgto" data-val="${v}" aria-pressed="${S.msg.to === v}">${l}</button>`;
 const teams = {
-  roster: () => { const t = totals(), list = groups.slice().sort((a, b) => spots(b) / b.need - spots(a) / a.need);
-    return `<div class="thead"><span class="cap">Organiser view, Mt Buller SkyRun, Sunday 6 December 2026</span><h2>Sunday roster</h2></div>
-    <div class="sum" id="summary"><div><b id="sum-filled">${t.filled} of ${t.need}</b><span>volunteers signed up</span></div><div><b id="sum-short">${t.short}</b><span>jobs need 2 or more</span></div><div><b id="sum-lead">${t.nolead}</b><span>jobs need a lead</span></div><div><b id="sum-new">${t.fresh}</b><span>new today</span></div></div>
-    <div class="tools"><button class="plainbtn" type="button" id="t-add" data-act="tv" data-val="add">Add a volunteer by phone</button><button class="plainbtn soft" type="button" id="t-print" data-act="toast" data-val="In the real thing, this prints a roster for every job as a backup for race day.">Print rosters</button></div>
+  roster: () => { const t = totals(), list = groups.slice().sort((a, b) => ((b.ess && short(b) > 0) - (a.ess && short(a) > 0)) || (short(b) / b.need - short(a) / a.need));
+    const sumItem = (id, v, l) => `<div><b id="sum-${id}">${v}</b><span>${l}</span></div>`;
+    return `<div class="thead"><span class="cap">Organiser view, Mt Buller SkyRun, Saturday 5 and Sunday 6 December 2026</span><h2>Event roster</h2></div>
+    <div class="sum" id="summary">${sumItem('filled', `${t.filled} of ${t.need}`, 'shifts filled')}${sumItem('short', t.short, 'jobs need 2 or more')}${sumItem('lead', t.nolead, 'jobs need a lead')}${sumItem('behind', t.behind, 'jobs behind target')}${sumItem('pulls', t.pulls, 'asked to pull out')}${sumItem('tight', t.tight, 'tight turnarounds')}${sumItem('wait', t.waiting, 'on waitlists')}${sumItem('new', t.fresh, 'new today')}</div>
+    ${counts()}
+    <div class="tools"><button class="plainbtn" type="button" id="t-add" data-act="tv" data-val="add">Add a volunteer by phone</button><button class="plainbtn" type="button" id="t-msgall" data-act="tmsgall">Message volunteers</button><button class="plainbtn soft" type="button" id="t-print" data-act="toast" data-val="In the real thing, this prints a roster for every job as a backup for race day.">Print rosters</button></div>
     ${seg('tmode', S.tmode, 'rosters')}
-    ${S.tmode === 'map' ? mapBlock('team') : `<p class="sub">Jobs with the biggest gaps sit at the top. Tap a name to move that person or confirm them as lead.</p><div class="rgrid">${list.map(rost).join('')}</div>`}
+    ${S.tmode === 'map' ? mapBlock('team') : `<p class="sub">Essential jobs with gaps sit at the top, then the biggest gaps. A request to pull out counts as a gap. Tap a name to move that person, confirm them as lead or set a private flag.</p><div class="rgrid">${list.map(rost).join('')}</div>`}
     ${S.log.length ? `<section class="log" id="sent-log" aria-labelledby="log-head"><h3 id="log-head">Sent messages</h3><p class="sub">Demo only. Nothing was actually sent.</p>
       <ul>${S.log.map(m => `<li><b>To ${m.to}, ${m.n} ${m.n === 1 ? 'person' : 'people'}</b><span>${esc(m.text)}</span></li>`).join('')}</ul></section>` : ''}`; },
   add: () => { const open = groups.filter(c => spots(c) > 0);
     return `${tback}<div class="sheet"><h2>Add a volunteer by phone</h2>
-    <p class="sub">For when someone rings up. Type in their details while you are on the phone and we text them their link.</p>
+    <p class="sub">For when someone rings up. Type in their details while you are on the phone. We email them a link to their page and text them the details.</p>
     ${S.err ? `<p class="err" role="alert">${S.err}</p>` : ''}
     <div class="field"><label for="add-name">First name</label><input type="text" id="add-name" autocomplete="off" value="${dv('add-name')}"></div>
-    <div class="field"><label for="add-mob">Mobile</label><input type="tel" id="add-mob" autocomplete="off" placeholder="04" value="${dv('add-mob')}"><span class="why">So we can text them their details and link.</span></div>
+    <div class="field"><label for="add-mob">Mobile</label><input type="tel" id="add-mob" autocomplete="off" placeholder="04" value="${dv('add-mob')}"><span class="why">So we can text them their details and reminders.</span></div>
+    <div class="field"><label for="add-mail">Email (if they have one)</label><input type="email" id="add-mail" autocomplete="off" value="${dv('add-mail')}"><span class="why">Their link to their page goes by email. No email? They can ring us to change anything.</span></div>
     <p class="q" id="add-q">Which job?</p>
-    <div class="choices" role="group" aria-labelledby="add-q">${open.map(c => `<button class="big" type="button" id="add-to-${c.id}" data-act="addgrp" data-val="${c.id}" aria-pressed="${S.addGrp === c.id}">${c.title}<small>${c.time}. ${needWords(spots(c))}.</small></button>`).join('')}</div>
+    <div class="choices" role="group" aria-labelledby="add-q">${sortT(open).map(c => `<button class="big" type="button" id="add-to-${c.id}" data-act="addgrp" data-val="${c.id}" aria-pressed="${S.addGrp === c.id}">${c.title}<small>${whenTxt(c)}. ${needWords(spots(c))}.</small></button>`).join('')}</div>
     <button class="go" type="button" id="add-save" data-act="addsave">Add to the roster</button></div>`; },
-  move: () => { const p = ppl.find(x => x.id === S.mv.pid), g = party(p), from = byId(p.gid), names = andList(g.map(x => esc(x.name)));
-    const ok = groups.filter(c => c !== from && spots(c) >= g.length), to = S.mv.to && byId(S.mv.to), isLead = from.lead && from.lead.pid === p.id;
-    return `${tback}<div class="sheet"><h2>Move ${names}</h2>
-    <p class="sub">Now on the ${from.tn}, ${from.title}, ${from.time}.${g.length > 1 ? ` They are a group, so they move together and need room for ${g.length}.` : ''}</p>
-    ${ok.length ? `<p class="q" id="mv-q">Move to which job?</p><div class="choices" role="group" aria-labelledby="mv-q">${ok.map(c => `<button class="big" type="button" id="move-to-${c.id}" data-act="mvto" data-val="${c.id}" aria-pressed="${S.mv.to === c.id}">${c.title}<small>${c.time}. ${needWords(spots(c))}.</small></button>`).join('')}</div>`
-      : '<p class="err">No other job has room right now.</p>'}
-    ${to ? `<p class="note" id="move-check">Move ${names} from the ${from.tn} to the ${to.tn}? We would text the new details.${isLead ? ` ${esc(p.name)} is the lead here, so this job would have no lead.` : ''}</p>
+  move: () => { const p = ppl.find(x => x.id === S.mv.pid), g = party(p), from = byId(S.mv.from), names = andList(g.map(x => esc(x.name)));
+    const others = jobsOf(p).filter(j => j !== from.id).map(byId);
+    const ok = sortT(groups.filter(c => !jobsOf(p).includes(c.id) && spots(c) >= g.length && !clashWith(p, c, from.id))), to = S.mv.to && byId(S.mv.to), isLead = from.lead && from.lead.pid === p.id;
+    return `${tback}<div class="sheet"><h2>${names}</h2>
+    <p class="sub">On the ${from.tn}, ${whenTxt(from)}.${others.length ? ` Also on ${andList(others.map(x => `the ${x.tn}, ${dayName(x)} ${x.time}`))}.` : ''}${g.length > 1 ? ` They are a group, so they move together and need room for ${g.length}.` : ''}</p>
+    <section class="box" aria-labelledby="flag-head"><h3 id="flag-head">Private flag</h3>
+      <p class="sub">Only organisers see this. The volunteer never does. There are no notes and no ratings.</p>
+      <button type="button" class="toggle" role="switch" aria-checked="${!!p.flag}" id="flag-${p.id}" data-act="tflag" data-val="${p.id}"><span class="knob" aria-hidden="true"></span><span>Talk to the Volunteer Coordinator before rostering</span><b class="tstate" aria-hidden="true">${p.flag ? 'On' : 'Off'}</b></button></section>
+    <h3>Move this shift</h3>
+    ${ok.length ? `<p class="q" id="mv-q">Move ${esc(p.name)} from the ${from.tn} to which job?</p><p class="sub">Jobs that clash with their other shifts are left off.</p><div class="choices" role="group" aria-labelledby="mv-q">${ok.map(c => `<button class="big" type="button" id="move-to-${c.id}" data-act="mvto" data-val="${c.id}" aria-pressed="${S.mv.to === c.id}">${c.title}<small>${whenTxt(c)}. ${needWords(spots(c))}.</small></button>`).join('')}</div>`
+      : '<p class="err">No other job has room at a time that suits right now.</p>'}
+    ${to ? `<p class="note" id="move-check">Move ${names} from the ${from.tn} to the ${to.tn}? We would text and email the new details.${isLead ? ` ${esc(p.name)} is the lead here, so this job would have no lead.` : ''}</p>
       <button class="go" type="button" id="move-ok" data-act="mvok">Yes, move ${g.length > 1 ? 'them' : esc(p.name)}</button>` : ''}
     ${from.lead ? '' : `<p class="q">Or keep ${esc(p.name)} here and make them the lead</p><button class="plainbtn" type="button" id="make-lead" data-act="mklead" data-val="${from.id}" data-pid="${p.id}">Confirm ${esc(p.name)} as ${from.aid ? 'Aid Station Manager' : 'lead'}</button>`}
-    <button class="plainbtn soft" type="button" id="move-cancel" data-act="tv" data-val="roster">Cancel</button></div>`; },
-  msg: () => { const r = recips(), text = S.d['msg-text'] != null ? S.d['msg-text'] : starter();
+    <button class="plainbtn soft" type="button" id="move-cancel" data-act="tv" data-val="roster">Back to the roster</button></div>`; },
+  msg: () => { const r = recips(), text = S.d['msg-text'] != null ? S.d['msg-text'] : starter(), m = S.msg;
     return `${tback}<div class="sheet"><h2>Message ${r.label}</h2>
-    <p class="note" id="msg-to">Goes to ${r.n} ${r.n === 1 ? 'person' : 'people'}${r.past ? ` (an example number for the demo)` : ` on ${r.label} with a mobile`}.${r.left ? ` ${r.left} without a mobile ${r.left === 1 ? 'is' : 'are'} left out.` : ''}</p>
+    ${m.past ? '' : `<p class="q" id="to-q">Who to?</p>
+    <div class="tochoice" role="group" aria-labelledby="to-q">
+      ${m.job ? `<p class="cap">This job</p><div class="ract">${toBtn('job:' + m.job, byId(m.job).title)}</div>` : ''}
+      <p class="cap">One place</p><div class="ract">${places.map(pl => toBtn('place:' + pl.id, pl.name)).join('')}</div>
+      <p class="cap">A type of job</p><div class="ract">${TYPES.map(t => toBtn('type:' + t.id, t.btn)).join('')}</div>
+      <p class="cap">Everyone</p><div class="ract">${toBtn('all', 'Everyone on the roster')}</div></div>`}
+    <p class="note" id="msg-to">Goes to ${r.n} ${r.n === 1 ? 'person' : 'people'}${r.past ? ` (an example number for the demo)` : `: ${r.label}, with a mobile. Anyone on two shifts gets it once`}.${r.left ? ` ${r.left} without a mobile ${r.left === 1 ? 'is' : 'are'} left out.` : ''}</p>
     ${S.err ? `<p class="err" role="alert">${S.err}</p>` : ''}
     <div class="field"><label for="msg-text">Your message</label><textarea id="msg-text">${esc(text)}</textarea></div>
     <p class="cap">How it looks on their phone</p>
     <div class="txt" id="msg-prev">${esc(text)}</div>
     <button class="go" type="button" id="msg-send" data-act="send">Send to ${r.n} ${r.n === 1 ? 'person' : 'people'}</button></div>`; },
   sent: () => `${tback}<div class="sheet"><h2 id="sent-head">Sent to ${S.sent.n} ${S.sent.n === 1 ? 'person' : 'people'}</h2>
-    <p class="note" id="sent-note">This is a demo. Nothing was actually sent. In the real thing, this goes out as a text message.</p>
+    <p class="note" id="sent-note">This is a demo. Nothing was actually sent. In the real thing, this goes out as a text and an email.</p>
     <div class="txt">${esc(S.sent.text)}</div>
     <button class="go" type="button" id="sent-back" data-act="tv" data-val="roster">Back to the roster</button></div>`
 };
+// Who a message goes to: one job, one place, a type of job or everyone. Each person counts once, however many shifts they have.
 function recips() {
-  const c = byId(S.msg.gid);
-  if (S.msg.past) return { label: 'past volunteers', n: PAST, past: true, left: 0, c };
-  const ps = onGroup(c.id), n = ps.filter(p => p.mob).length;
-  return { label: `the ${c.tn}`, n, left: ps.length - n, c };
+  const m = S.msg;
+  if (m.past) return { label: 'past volunteers', n: PAST, past: true, left: 0 };
+  const [k, id] = m.to.split(':');
+  const js = k === 'job' ? [byId(id)] : k === 'place' ? groups.filter(c => c.loc === id) : k === 'type' ? groups.filter(c => c.type === id) : groups;
+  const label = k === 'job' ? `the ${byId(id).tn}` : k === 'place' ? `everyone at ${places.find(p => p.id === id).name}` : k === 'type' ? TYPES.find(t => t.id === id).many : 'everyone on the roster';
+  const ps = ppl.filter(p => jobsOf(p).some(j => js.some(c => c.id === j))), n = ps.filter(p => p.mob).length;
+  return { label, n, left: ps.length - n };
 }
 function starter() {
-  const c = byId(S.msg.gid);
-  return S.msg.past
-    ? `Hi, it's the SingleTrack team. We need ${vols(spots(c))} more at ${c.title} for the Mt Buller SkyRun on Sunday 6 December, ${c.time}. Keen? Reply YES or ring [phone]. Good vibes guaranteed.`
-    : `Hi ${c.tn}, thanks for putting your hand up for the Mt Buller SkyRun. See you Sunday 6 December, ${c.time}, at ${where(c)}. ${c.lead ? `${c.lead.name} is your ${leadRole(c)}.` : `We will text you when your ${leadRole(c)} is confirmed.`} Questions? Ring us on [phone]. The SingleTrack team`;
+  const m = S.msg, end = 'Questions? Ring us on [phone]. The SingleTrack team';
+  if (m.past) { const c = byId(m.job);
+    return `Hi, it's the SingleTrack team. We need ${vols(spots(c))} more at ${c.title} for the Mt Buller SkyRun, ${whenTxt(c)}. Keen? Reply YES or ring [phone]. Good vibes guaranteed.`; }
+  const [k, id] = m.to.split(':');
+  if (k === 'job') { const c = byId(id);
+    return `Hi ${c.tn}, thanks for putting your hand up for the Mt Buller SkyRun. See you ${whenTxt(c)}, at ${where(c)}. ${c.lead ? `${c.lead.name} is your ${leadRole(c)}.` : `We will text you when your ${leadRole(c)} is confirmed.`} ${end}`; }
+  const hi = k === 'place' ? `Hi everyone at ${places.find(p => p.id === id).name}` : k === 'type' ? TYPES.find(t => t.id === id).hi : 'Hi everyone';
+  return `${hi}, thanks for putting your hand up for the Mt Buller SkyRun. Your shift times and where to check in are on your page. ${end}`;
 }
-// A lead who has left the job, or an offer from someone who has pulled out, no longer counts.
+// A lead who has left the job, an offer from someone who has pulled out, or a waitlist place someone no longer needs, no longer counts.
 function tidy() {
   groups.forEach(c => {
-    if (c.lead && c.lead.pid && !ppl.some(p => p.id === c.lead.pid && p.gid === c.id)) c.lead = null;
+    if (c.lead && c.lead.pid && !ppl.some(p => p.id === c.lead.pid && jobsOf(p).includes(c.id))) c.lead = null;
     c.offers = c.offers.filter(id => ppl.some(p => p.id === id));
+    c.wait = c.wait.filter(id => ppl.some(p => p.id === id && !jobsOf(p).includes(c.id)));
   });
 }
 
 const scr = () => S.view + ':' + (S.view === 'team' ? S.tv : S.step);
+const demo = () => `<p class="cap">Demo control, not part of the real page</p><div class="seg" role="group" aria-label="Demo: pretend it is more or less than 7 days before the event">
+    <button type="button" id="demo-early" data-act="late" data-val="0" aria-pressed="${!S.late}">Pretend it is more than 7 days out</button>
+    <button type="button" id="demo-late" data-act="late" data-val="1" aria-pressed="${S.late}">Pretend it is less than 7 days out</button></div>`;
 function render(focus) {
   const team = S.view === 'team';
   tidy();
   app.className = team ? 'wide' : '';
   heroEl.innerHTML = !team && S.step === 'home' ? hero() : '';
   app.innerHTML = team ? teams[S.tv]() : screens[S.step]();
+  demoEl.innerHTML = demo();
   layoutMap();
   document.getElementById('view-vol').setAttribute('aria-pressed', !team);
   document.getElementById('view-team').setAttribute('aria-pressed', team);
@@ -725,18 +1021,26 @@ function render(focus) {
 }
 let tt;
 function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => { t.hidden = true; }, 4200); }
-function moveParty(p, to) { party(p).forEach(x => { x.gid = to; }); }
+function swapJob(p, from, to) { const h = hostOf(p); h.jobs = h.jobs.map(j => j === from ? to : j); delete h.pull[from]; }
+// When the demo volunteer has nothing left, they and anyone they brought come off the list.
+function leaveIfEmpty() {
+  const p = meP(); if (p.jobs.length || waitOf(p).length) return false;
+  const gone = new Set(party(p).map(x => x.id)); for (let i = ppl.length - 1; i >= 0; i--) if (gone.has(ppl[i].id)) ppl.splice(i, 1);
+  S.me = null; S.asked = null; S.pick = null; S.form = {}; S.terms = false; S.step = 'gone'; return true;
+}
 
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act, v = b.dataset.val, key = scr(), d = S.d;
   app.querySelectorAll('input, textarea').forEach(i => { d[i.id] = i.value; });
   const val = id => (d[id] || '').trim();
-  S.err = '';
+  S.err = ''; S.clash = null;
   if (a === 'view') { S.view = b.dataset.v; S.tv = 'roster'; }
-  else if (a === 'go') { S.step = b.dataset.s; S.asked = false; S.ecEdit = false; }
+  else if (a === 'go') { S.step = b.dataset.s; S.asked = null; S.ecEdit = false; S.swapFrom = null; }
   else if (a === 'mapgo') { S.mode = 'map'; S.step = 'all'; }
-  else if (a === 'mode' || a === 'tmode') { S[a] = v; render(false); document.getElementById(a + '-' + v).focus(); return; }
+  else if (a === 'mode' || a === 'tmode' || a === 'by') { S[a] = v; render(false); document.getElementById(a + '-' + v).focus(); return; }
+  else if (a === 'late') { S.late = v === '1'; S.asked = null; render(false); document.getElementById(S.late ? 'demo-late' : 'demo-early').focus(); return; }
+  else if (a === 'brief') { if (S.brief.has(v)) S.brief.delete(v); else S.brief.add(v); render(false); document.getElementById(b.id).focus({ preventScroll: true }); return; }
   else if (a === 'place' || a === 'tplace') {
     S[a] = v; render(false); document.getElementById('pin-' + v).focus();
     const h = document.getElementById('place-head'), r = h.getBoundingClientRect();
@@ -747,9 +1051,20 @@ document.addEventListener('click', e => {
   else if (a === 'race') { S.runner = { name: val('runner-name'), race: v }; S.step = 'when'; }
   else if (a === 'when') { S.when = v; S.step = 'style'; }
   else if (a === 'style') { S.style = v; S.step = 'matches'; }
-  else if (a === 'pick') {
-    if (S.me) { const c = byId(v); if (spots(c) >= party(meP()).length) { moveParty(meP(), v); S.me.moved = false; S.step = 'mine'; toast(`Swapped. You are on the ${c.tn} now.`); } }
-    else { S.pick = v; S.step = 'details'; }
+  else if (a === 'pick' || a === 'swapto') {
+    const p = meP(), c = byId(v), sf = a === 'swapto' ? b.dataset.from : S.swapFrom;
+    if (!p) { S.pick = v; S.pickWait = false; S.step = 'details'; }
+    else { const x = clashWith(p, c, sf);
+      if (x) S.clash = { gid: v, with: x.id };
+      else if (spots(c) >= party(p).length) {
+        if (sf) { swapJob(p, sf, v); S.swapFrom = null; S.me.note = ''; S.step = 'mine'; toast(`Swapped. You are on the ${c.tn} now.`); }
+        else { p.jobs.push(v); S.last = { gid: v, wait: false, first: false }; S.step = 'done'; }
+      } }
+  }
+  else if (a === 'wait') {
+    const p = meP(), c = byId(v);
+    if (!p) { S.pick = v; S.pickWait = true; S.step = 'details'; }
+    else { const x = clashWith(p, c); if (x) S.clash = { gid: v, with: x.id }; else if (!c.wait.includes(p.id)) { c.wait.push(p.id); S.swapFrom = null; S.last = { gid: v, wait: true, first: false }; S.step = 'done'; } }
   }
   else if (a === 'offer') {
     const c = byId(v);
@@ -760,55 +1075,89 @@ document.addEventListener('click', e => {
     render(false); const o = document.getElementById('offered-' + v); if (o) o.focus({ preventScroll: true });
     return;
   }
-  else if (a === 'join') {
-    const n = val('first-name'), c = byId(S.pick);
+  else if (a === 'details') {
+    const n = val('first-name'), m = val('mobile'), em = val('email');
     if (!n) S.err = 'Please tell us your first name.';
-    else if (!okMob(val('mobile'))) S.err = 'That mobile number does not look right. It should be 10 digits, starting with 04.';
-    else if (spots(c) < 1) S.err = `Sorry, the ${c.tn} filled up a moment ago. Tap Back to pick another job.`;
-    else { const p = addP(n, S.pick, { src: 'me' }); S.me = { pid: p.id, name: n, ec: val('ec'), moved: false };
-      S.pre.forEach(g => { const x = byId(g); if (x && !x.lead && !x.offers.includes(p.id)) x.offers.push(p.id); }); S.pre.clear(); S.step = 'done'; }
+    else if (!okMob(m)) S.err = 'That mobile number does not look right. It should be 10 digits, starting with 04.';
+    else if (!okMail(em)) S.err = 'That email does not look right. It should look like name@example.com.';
+    else { Object.assign(S.form, { name: n, mob: m, email: em }); S.step = 'shirt'; }
   }
-  else if (a === 'bring') { S.from = S.step; S.kind = null; S.step = 'bring'; }
+  else if (a === 'shirt') { S.form.shirt = v; S.step = 'check'; }
+  else if (a === 'terms') { S.termsOpen = !S.termsOpen; }
+  else if (a === 'join') {
+    const c = byId(S.pick), f = S.form, w = S.pickWait;
+    if (!document.getElementById('terms').checked) S.err = 'Please tick the box to say you agree to the terms. Tap Read them if you would like to check them first.';
+    else if (!w && spots(c) < 1) S.err = `Sorry, the ${c.tn} filled up a moment ago. Tap Back to the jobs to pick another, or join its waitlist.`;
+    else { const p = addP(f.name, w ? [] : [S.pick], { src: 'me', shirt: f.shirt && f.shirt !== 'later' ? f.shirt : null });
+      if (w) c.wait.push(p.id);
+      S.me = { pid: p.id, name: f.name, email: f.email, ec: '', note: '' };
+      S.pre.forEach(g => { const x = byId(g); if (x && !x.lead && !x.offers.includes(p.id)) x.offers.push(p.id); }); S.pre.clear();
+      S.last = { gid: S.pick, wait: w, first: true }; S.step = 'done'; }
+  }
+  else if (a === 'bring') { S.from = S.step; S.kind = null; S.step = 'bring'; const f = myJobs().find(c => spots(c) < 1); S.swapFrom = f ? f.id : null; }
   else if (a === 'kind') { S.kind = v; }
   else if (a === 'addfriend') {
-    const n = val('fr-name'), m = S.kind === 'adult' ? val('fr-mob') : '', c = myGroup();
+    const n = val('fr-name'), m = S.kind === 'adult' ? val('fr-mob') : '', js = myJobs();
     if (!n) S.err = 'Please type their first name.';
     else if (m && !okMob(m)) S.err = 'That mobile number does not look right. It should be 10 digits, starting with 04. Or leave it blank.';
-    else if (spots(c) < 1) S.err = `Sorry, the ${c.tn} is full now.`;
-    else { addP(n, c.id, { src: 'friend', host: S.me.pid, kid: S.kind === 'child', mob: !!m }); S.step = 'mine'; toast(`${n} is on the ${c.tn} with you.`); }
+    else if (js.some(c => spots(c) < 1)) S.err = 'Sorry, one of your shifts is full now.';
+    else { addP(n, [], { src: 'friend', host: S.me.pid, kid: S.kind === 'child', mob: !!m }); S.step = 'mine'; toast(`${n} is coming with you.`); }
   }
   else if (a === 'unfriend') { const i = ppl.findIndex(p => p.id === v); if (i > -1) { const [p] = ppl.splice(i, 1); toast(`${p.name} is off the roster.`); } }
   else if (a === 'swapmode') { S.mode = v; S.step = 'all'; }
+  else if (a === 'swap') { S.swapFrom = v; S.mode = 'list'; S.step = 'all'; S.asked = null; }
   else if (a === 'ecedit') { S.ecEdit = true; d.ec2 = S.me.ec; }
   else if (a === 'ecsave') { const t = val('ec2'); if (!t) S.err = 'Please type a name and a phone number.'; else { S.me.ec = t; S.ecEdit = false; delete d.ec2; toast('Saved. Thank you.'); } }
-  else if (a === 'ask') S.asked = true;
-  else if (a === 'keep') S.asked = false;
-  else if (a === 'leave') { const gone = new Set(party(meP()).map(p => p.id)); for (let i = ppl.length - 1; i >= 0; i--) if (gone.has(ppl[i].id)) ppl.splice(i, 1);
-    S.me = null; S.asked = false; S.pick = null; S.step = 'gone'; }
+  else if (a === 'myshirt') { meP().shirt = v; toast(`Saved. Shirt size ${v}.`); }
+  else if (a === 'ask') S.asked = v;
+  else if (a === 'keep') S.asked = null;
+  else if (a === 'leave') { const p = meP(), c = byId(v); p.jobs = p.jobs.filter(j => j !== v); delete p.pull[v]; S.asked = null;
+    if (!leaveIfEmpty()) toast(`You are off the ${c.tn}. Thanks for letting us know.`); }
+  else if (a === 'unwait') { const p = meP(), c = byId(v); c.wait = c.wait.filter(id => id !== p.id); if (!leaveIfEmpty()) toast(`You are off the waitlist for ${c.title}.`); }
+  else if (a === 'pullreq') { meP().pull[v] = { why: val('why-' + v) }; S.asked = null; toast(`Thanks for telling us. ${KIM} will be in touch.`); render(false); document.getElementById('pulled-' + v).focus(); return; }
+  else if (a === 'pullundo') { delete meP().pull[v]; toast(`Great. You are still on the ${byId(v).tn}.`); }
   else if (a === 'tv') { S.tv = v; S.addGrp = null; S.mv = null; }
   else if (a === 'addgrp') S.addGrp = v;
   else if (a === 'addsave') {
-    const n = val('add-name'), c = S.addGrp && byId(S.addGrp);
+    const n = val('add-name'), em = val('add-mail'), c = S.addGrp && byId(S.addGrp);
     if (!n) S.err = 'Please type their first name.';
     else if (!okMob(val('add-mob'))) S.err = 'That mobile number does not look right. It should be 10 digits, starting with 04.';
+    else if (em && !okMail(em)) S.err = 'That email does not look right. Check it, or leave it blank.';
     else if (!c) S.err = 'Please pick a job.';
     else if (spots(c) < 1) S.err = `The ${c.tn} is full now. Please pick another job.`;
-    else { addP(n, c.id, { src: 'phone' }); S.tv = 'roster'; S.addGrp = null; toast(`${n} is on the ${c.tn}.`); }
+    else { addP(n, [c.id], { src: 'phone' }); S.tv = 'roster'; S.addGrp = null; toast(`${n} is on the ${c.tn}.`); }
   }
-  else if (a === 'tmove') { S.mv = { pid: v, to: null }; S.tv = 'move'; }
+  else if (a === 'tmove') { S.mv = { pid: v, from: b.dataset.g, to: null }; S.tv = 'move'; }
   else if (a === 'mvto') S.mv.to = v;
+  else if (a === 'tflag') { const p = ppl.find(x => x.id === v); p.flag = !p.flag; toast(p.flag ? `Flag on. Only organisers see it.` : 'Flag off.'); }
   else if (a === 'mvok') {
-    const p = ppl.find(x => x.id === S.mv.pid), c = byId(S.mv.to);
-    if (p && c && spots(c) >= party(p).length) { moveParty(p, c.id); if (p.src === 'me') { S.me.moved = true; S.asked = false; } toast(`Moved ${p.name} to the ${c.tn}.`); }
+    const p = ppl.find(x => x.id === S.mv.pid), from = byId(S.mv.from), c = byId(S.mv.to);
+    if (p && c && spots(c) >= party(p).length && !clashWith(p, c, from.id)) { swapJob(p, from.id, c.id);
+      if (p.src === 'me') { S.me.note = `Event HQ moved your ${from.title} shift to ${c.title}. If that does not suit, ring us on [phone].`; S.asked = null; }
+      toast(`Moved ${p.name} to the ${c.tn}.`); }
     S.tv = 'roster'; S.mv = null;
   }
   else if (a === 'mklead') {
     const c = byId(v), p = ppl.find(x => x.id === b.dataset.pid);
-    if (c && p && p.gid === c.id && !c.lead) { c.lead = { name: p.name, pid: p.id }; c.offers = c.offers.filter(id => id !== p.id);
+    if (c && p && jobsOf(p).includes(c.id) && !c.lead) { c.lead = { name: p.name, pid: p.id }; c.offers = c.offers.filter(id => id !== p.id);
       toast(`${p.name} is now the ${leadRole(c)} for the ${c.tn}. In the real thing, the team would get a text.`); }
     S.tv = 'roster'; S.mv = null;
   }
-  else if (a === 'tmsg' || a === 'tpast') { S.msg = { gid: v, past: a === 'tpast' }; S.tv = 'msg'; }
+  else if (a === 'toffer') {
+    const c = byId(v), p = c.wait.map(id => ppl.find(x => x.id === id)).find(x => x && spots(c) >= party(x).length && !clashWith(x, c));
+    if (p) { c.wait = c.wait.filter(id => id !== p.id); p.jobs.push(c.id);
+      if (p.src === 'me') S.me.note = `Good news! A spot opened on the ${c.tn} and it is yours. We sent you a text and an email.`;
+      toast(`${p.name} is on the ${c.tn}. In the real thing, they get a text straight away.`); }
+  }
+  else if (a === 'tpulloff') {
+    const p = ppl.find(x => x.id === v), c = byId(b.dataset.g);
+    if (p) { p.jobs = p.jobs.filter(j => j !== c.id); delete p.pull[c.id];
+      if (p.src === 'me') S.me.note = `${KIM} has taken you off the ${c.tn}, as you asked. Thank you for letting us know.`;
+      toast(`${p.name} is off the ${c.tn}. It needs a refill.`); }
+  }
+  else if (a === 'tmsg' || a === 'tpast') { S.msg = { to: 'job:' + v, job: v, past: a === 'tpast' }; S.tv = 'msg'; }
+  else if (a === 'tmsgall') { S.msg = { to: 'all', job: null, past: false }; S.tv = 'msg'; }
+  else if (a === 'msgto') { S.msg.to = v; delete d['msg-text']; }
   else if (a === 'send') {
     const t = val('msg-text'), r = recips();
     if (!t) S.err = 'Please type a message first.';
@@ -818,8 +1167,10 @@ document.addEventListener('click', e => {
   const same = scr() === key;
   if (!same) S.d = {};
   render(!same || !!S.err);
-  if (same && !S.err && b.id) { const n = document.getElementById(b.id); if (n) n.focus({ preventScroll: true }); }
+  if (S.clash) { const n = document.getElementById('clash-' + S.clash.gid); if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'center', behavior: reduce() ? 'auto' : 'smooth' }); } }
+  else if (same && !S.err && b.id) { const n = document.getElementById(b.id) || document.getElementById('late-' + v) || document.getElementById('leave-check-' + v) || document.getElementById('cant-' + v); if (n) n.focus({ preventScroll: true }); }
 });
+document.addEventListener('change', e => { if (e.target.id === 'terms') S.terms = e.target.checked; });
 document.addEventListener('input', e => { if (e.target.id === 'msg-text') { const p = document.getElementById('msg-prev'); if (p) p.textContent = e.target.value; } });
 addEventListener('resize', () => { const m = document.getElementById('map'); if (m && m.clientWidth !== mapW) layoutMap(); });
 if (document.fonts) document.fonts.ready.then(layoutMap);
