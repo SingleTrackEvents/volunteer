@@ -263,6 +263,13 @@ main.wide .map { max-width: 760px; }
 /* Pulling out inside seven days, and the waitlist */
 .late { background: var(--coral-soft); border-left: 6px solid var(--coral-ink); padding: 14px; display: flex; flex-direction: column; gap: 12px; }
 .wpos { display: block; font-weight: 600; margin-top: 4px; }
+.rs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.rs li { display: flex; flex-direction: column; gap: 2px; padding: 10px 0 10px 14px; border-left: 4px solid var(--teal); border-bottom: 1px solid var(--rule); }
+.rs li:last-child { border-bottom: 0; }
+.rs li.rs-wait { border-left-style: dashed; border-left-color: var(--slate); }
+.rs-when { color: var(--teal-ink); }
+.rs-flag { font-weight: 700; color: var(--coral-ink); }
+.shirtq { display: flex; flex-direction: column; gap: 10px; }
 
 /* Demo control, below the page */
 .demo { max-width: 560px; margin: 0 auto; padding-block: 22px 0; display: flex; flex-direction: column; gap: 8px; text-align: center; }
@@ -343,6 +350,9 @@ const TYPES = [
   { id: 'setup', name: 'Set-up and pack-down', btn: 'The set-up and pack-down teams', many: 'the set-up and pack-down teams', hi: 'Hi set-up and pack-down volunteers' }
 ];
 const typeName = c => TYPES.find(t => t.id === c.type).name;
+// A few words for each job, for the run sheet at the top of "My volunteering".
+const ROLE = { setup: 'Setting up', startm: 'Course Marshal at the start', stirling: 'Food and water for runners', mirimbah: 'Food and water for runners',
+  crossing: 'Course Marshal at the road crossing', kids: 'Cheering the kids race', medals: 'Finish line medals', food: 'Finish line food', pack: 'Packing down' };
 const MEALS = { sat: 'Saturday sausage sizzle', sun: 'Sunday lunch packs' };
 // Each job sits at a place and has a team of volunteers. The lead is optional: null means nobody is confirmed yet,
 // so Kim, the Volunteer Coordinator (an example name), looks after the team until someone is.
@@ -454,7 +464,7 @@ byId('medals').wait.push(addP(take(1)[0], [], { shirt: 'M' }).id); // example: t
 const PAST = 24; // example number of past volunteers, for the demo
 
 const S = { view: 'vol', step: 'home', runner: null, when: null, style: null, pick: null, pickWait: false, me: null, err: '', asked: null, mode: 'list', by: 'place', place: null,
-  from: 'mine', kind: null, ecEdit: false, d: {}, form: {}, terms: false, termsOpen: false, last: null, swapFrom: null, clash: null, brief: new Set(), late: false,
+  from: 'mine', kind: null, ecEdit: false, d: {}, form: {}, terms: false, termsOpen: false, last: null, swapFrom: null, clash: null, brief: new Set(), open: new Set(), late: false,
   tv: 'roster', tmode: 'list', tplace: null, addGrp: null, mv: null, msg: null, log: [], sent: null, pre: new Set() };
 const app = document.getElementById('app'), heroEl = document.getElementById('hero'), demoEl = document.getElementById('demo');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -474,7 +484,9 @@ const leadRole = c => c.aid ? 'Aid Station Manager' : 'contact on the day';
 const leadTitle = c => c.aid ? 'Aid Station Manager' : 'Contact on the day';
 const isMeLead = c => !!(S.me && c.lead && c.lead.pid === S.me.pid);
 const help = '<p class="help">Rather talk to a person? Ring us on <b>[phone]</b> and we will sort it out with you.</p>';
-const stepBar = (n, back) => `<div class="step"><button class="back" type="button" id="back" data-act="go" data-s="${back}">&larr; Back</button><span>Step ${n} of 7</span></div>`;
+// Six steps for people who answer the questions. People who browse all the jobs first only do the last two, so they see 1 of 2 and 2 of 2.
+const stepBar = (n, back) => { const q = !!S.style || ['who', 'race', 'when', 'style', 'matches'].includes(S.step);
+  return `<div class="step"><button class="back" type="button" id="back" data-act="go" data-s="${back}">&larr; Back</button><span id="step-count">Step ${q ? n : n - 4} of ${q ? 6 : 2}</span></div>`; };
 const backBar = (to, label) => `<div class="step"><button class="back" type="button" id="back" data-act="go" data-s="${to}">&larr; ${label || 'Back'}</button></div>`;
 const big = (act, val, title, small) => `<button class="big" type="button" id="${act}-${val}" data-act="${act}" data-val="${val}">${title}${small ? `<small>${small}</small>` : ''}</button>`;
 const runnerName = () => esc(S.runner.name || 'your runner');
@@ -500,6 +512,12 @@ function leadBlock(c) {
   return `<div class="who"><span class="av" aria-hidden="true">K</span><div><p class="lname">${KIM}, Volunteer Coordinator</p><p class="role">Looks after you for now</p></div></div>
     <p>${KIM} from SingleTrack looks after you until your ${leadRole(c)} is confirmed. We will text you as soon as we know who it is.</p>`;
 }
+// Just the named person, for the folded shift cards on "My volunteering".
+function whoRow(c) {
+  if (c.lead) { const me = isMeLead(c), n = esc(c.lead.name);
+    return `<div class="who"><span class="av" aria-hidden="true">${esc(c.lead.name.charAt(0))}</span><div><p class="lname">${me ? 'You are looking after this one' : `${n} looks after you`}</p><p class="role">${me ? 'You are the ' + leadRole(c) : `${n}, ${leadRole(c)}`}</p></div></div>`; }
+  return `<div class="who"><span class="av" aria-hidden="true">K</span><div><p class="lname">${KIM}, Volunteer Coordinator</p><p class="role">Looks after you until your ${leadRole(c)} is confirmed</p></div></div>`;
+}
 // A small, secondary invitation to lead. It records interest only. Nothing is promised.
 function invite(c) {
   if (c.lead) return '';
@@ -519,7 +537,7 @@ function briefBlock(c, pre) {
 const ttag = c => `<span class="ttag">${typeName(c)}</span>`;
 function clashNote(c) {
   const p = meP(), x = byId(S.clash.with), held = jobsOf(p).includes(x.id), canSwap = held && !S.late && spots(c) >= party(p).length;
-  return `<div class="err" id="clash-${c.id}" tabindex="-1"><p>${held ? `You are already at ${x.title} from ${x.time} on ${dayName(x)}.` : `You are on the waitlist for ${x.title}, ${x.time} on ${dayName(x)}.`} This one is ${c.time}, so the two overlap. Nobody can be in two places at once!</p></div>
+  return `<div class="err" id="clash-${c.id}" tabindex="-1"><p>${held ? `You are already at ${x.title} from ${x.time} on ${dayName(x)}.` : `You are on the waitlist for ${x.title}, ${x.time} on ${dayName(x)}.`} This one is ${c.time}. The times overlap, so you can't do both.</p></div>
     ${canSwap ? `<button class="plainbtn" type="button" id="swapto-${c.id}" data-act="swapto" data-val="${c.id}" data-from="${x.id}">Swap my ${x.short} shift for this one</button>` : ''}`;
 }
 function card(c) {
@@ -705,12 +723,24 @@ function myCard(c) {
     <button class="go" type="button" id="tell-${c.id}" data-act="pullreq" data-val="${c.id}">Tell the Volunteer Coordinator</button><button class="plainbtn" type="button" id="keep-${c.id}" data-act="keep" data-val="${c.id}">Never mind, I'm still coming</button>
     <p class="sub">Or ring us on [phone].</p></div>`;
   else act = `${S.late ? `<p class="sub">It is less than a week to go, so changes go through ${KIM}, our Volunteer Coordinator.</p>` : ''}<div class="btns">${S.late ? '' : `<button class="plainbtn" type="button" id="swap-${c.id}" data-act="swap" data-val="${c.id}">Swap this shift</button>`}<button class="plainbtn soft" type="button" id="cant-${c.id}" data-act="ask" data-val="${c.id}">I can't make this one</button></div>`;
+  const open = S.open.has(c.id);
+  // The named person stays on show. Everything else about the job is folded away until she asks for it.
   return `<article class="jcard" id="my-${c.id}">
-    <div class="jhead">${ttag(c)}<h3>${c.title}</h3><p class="jobline">${c.job}</p></div>
-    ${leadBlock(c)}
-    <dl class="facts"><dt>When</dt><dd>${whenTxt(c)}</dd><dt>Where</dt><dd>${c.place}</dd>${briefFacts(c)}<dt>Getting there</dt><dd>${getThere(c)}</dd><dt>Contact</dt><dd>Ring us on [phone] and we will put you through to ${contact}.</dd></dl>
+    <div class="jhead">${ttag(c)}<h3>${c.title}</h3><p class="jobline">${whenTxt(c)}</p></div>
+    ${whoRow(c)}
+    <button class="plainbtn soft" type="button" id="details-${c.id}" data-act="mydetail" data-val="${c.id}" aria-expanded="${open}" aria-controls="details-box-${c.id}">${open ? 'Hide the details' : 'Show the details'}</button>
+    ${open ? `<div class="brief" id="details-box-${c.id}"><p class="jobline">${c.job}.</p>${c.lead && c.lead.hello ? `<p class="hello">&ldquo;${c.lead.hello}&rdquo;</p>` : ''}
+      <dl class="facts"><dt>Where</dt><dd>${c.place}</dd>${briefFacts(c)}<dt>Getting there</dt><dd>${getThere(c)}</dd><dt>Contact</dt><dd>Ring us on [phone] and we will put you through to ${contact}.</dd></dl>
+      <span class="cap">Example details for the demo</span></div>` : ''}
     ${seeLine(c)}${invite(c)}${act}
   </article>`;
+}
+// The short run sheet at the top of "My volunteering": one row per shift or waitlist place, in time order.
+function sheetRows(js, ws) {
+  const p = meP(), rows = sortT([...js, ...ws]);
+  return `<section class="box rsbox" id="run-sheet" aria-labelledby="rs-head"><h3 id="rs-head">Your run sheet</h3>
+    <ol class="rs">${rows.map(c => { const w = ws.includes(c);
+      return `<li id="rs-${c.id}" class="${w ? 'rs-wait' : ''}"><b class="rs-when">${dayName(c)}, ${c.time}</b><span><b>${where(c)}</b>. ${ROLE[c.id]}.</span>${w ? `<span class="rs-flag">Waitlist: number ${c.wait.indexOf(p.id) + 1} in line</span>` : p.pull[c.id] ? `<span class="rs-flag">You asked to pull out</span>` : ''}</li>`; }).join('')}</ol></section>`;
 }
 function runSheet(js) {
   const p = meP(), tight = tightPairs(p);
@@ -783,17 +813,16 @@ const screens = {
     <div class="field"><label for="mobile">Your mobile number</label><input type="tel" id="mobile" autocomplete="tel" placeholder="04" value="${fv('mobile', 'mob')}"><span class="why">We text your confirmation, a reminder the day before and any news on the day.</span></div>
     <div class="field"><label for="email">Your email</label><input type="email" id="email" autocomplete="email" placeholder="you@example.com" value="${fv('email', 'email')}"><span class="why">We email you a link to your own page. Tap it once and this phone stays signed in. No password, ever.</span></div>
     <button class="go" type="button" id="details-next" data-act="details">Next</button>${help}`; },
-  shirt: () => `${stepBar(6, 'details')}
-    <h2>What size shirt?</h2>
-    <p class="sub">Every volunteer gets a shirt to wear on the day. Tap your size.</p>
-    ${sizeBtns('shirt', S.form.shirt)}
-    <button class="big" type="button" id="shirt-later" data-act="shirt" data-val="later" aria-pressed="${S.form.shirt === 'later'}">Not sure, tell me later<small>We will ask again closer to the day.</small></button>${help}`,
-  check: () => { const c = byId(S.pick), w = S.pickWait, f = S.form, sz = f.shirt && f.shirt !== 'later' ? f.shirt : 'Not sure yet';
-    return `${stepBar(7, 'shirt')}
+  check: () => { const c = byId(S.pick), w = S.pickWait, f = S.form;
+    return `${stepBar(6, 'details')}
     <h2>Check and say yes</h2>
     <div class="said" id="check-job"><span class="cap">${w ? 'You are joining the waitlist for' : 'You are saying yes to'}</span><p><b>${c.title}</b></p><p>${c.job}.</p><p>${whenTxt(c)}.</p><p>${c.place}.</p></div>
-    <div class="said" id="check-you"><span class="cap">Your details</span><p>${esc(f.name)}</p><p>${esc(f.mob)}</p><p class="wrap">${esc(f.email)}</p><p>Shirt: ${sz}</p>
+    <div class="said" id="check-you"><span class="cap">Your details</span><p>${esc(f.name)}</p><p>${esc(f.mob)}</p><p class="wrap">${esc(f.email)}</p>
       <button class="smallbtn" type="button" id="check-change" data-act="go" data-s="details">Change my details</button></div>
+    <section class="shirtq" aria-labelledby="shirt-q"><p class="q" id="shirt-q">Your shirt size</p>
+      <p class="sub">Every volunteer gets a shirt to wear on the day. Tap your size, or leave it for later.</p>
+      ${sizeBtns('shirt', f.shirt)}
+      <button class="big" type="button" id="shirt-later" data-act="shirt" data-val="later" aria-pressed="${f.shirt === 'later'}">Not sure, tell me later<small>We will ask again closer to the day.</small></button></section>
     ${S.err ? `<p class="err" role="alert">${S.err}</p>` : ''}
     <label class="tick" for="terms"><input type="checkbox" id="terms"${S.terms ? ' checked' : ''}><span>I agree to the volunteer terms</span></label>
     <button class="linkish" type="button" id="terms-read" data-act="terms" aria-expanded="${S.termsOpen}" aria-controls="terms-box">${S.termsOpen ? 'Hide the terms' : 'Read them'}</button>
@@ -819,9 +848,10 @@ const screens = {
   mine: () => { const p = meP(), n = esc(S.me.name), js = myJobs(), ws = waitOf(p), fr = mates(), nolead = js.filter(c => !c.lead);
     const dayLines = Object.keys(DAYS).filter(d => js.some(c => c.day === d)).map(d => `<li><b>${DAYS[d]}</b><span>${d === 'sat' ? 'Set-up day.' : 'Race day.'} ${js.filter(c => c.day === d).map(c => `${c.time}, ${c.title}.`).join(' ')}</span></li>`).join('');
     return `<div class="mine-head"><span class="tag"><span>${n}'s page</span></span><h2>My volunteering</h2>
-      <p>You opened this from the link in your email. This phone stays signed in now, so you can come back any time. No password.</p></div>
+      <p>This phone stays signed in, so you can come back any time. No password.</p></div>
     ${S.me.note ? `<p class="note" id="me-note">${S.me.note}</p>` : ''}
-    ${js.length ? `<p class="cap" id="rs-cap">Your run sheet, in time order</p>${runSheet(js)}`
+    ${js.length || ws.length ? sheetRows(js, ws) : ''}
+    ${js.length ? `<p class="cap" id="rs-cap">Your shifts</p>${runSheet(js)}`
       : `<section class="box" id="no-shifts"><h3>No shifts right now</h3><p>${ws.length ? 'You are on a waitlist. You could pick a shift as well while you wait.' : 'Pick a job any time. We would love to have you.'}</p></section>`}
     <button class="plainbtn" type="button" id="add-shift" data-act="go" data-s="all">${js.length ? 'Add another shift' : 'Find me a job'}</button>
     ${ws.length ? `<section class="box" aria-labelledby="wl-head"><h3 id="wl-head">Waitlist</h3><ul class="friends" id="wait-list">${ws.map(c => `<li><span><b>${c.title}</b><small>${whenTxt(c)}</small><span class="wpos" id="pos-${c.id}">You are number ${c.wait.indexOf(p.id) + 1} in line. If a spot opens, we will text you.</span></span><button class="smallbtn" type="button" id="unwait-${c.id}" data-act="unwait" data-val="${c.id}">Take me off</button></li>`).join('')}</ul></section>` : ''}
@@ -1040,6 +1070,7 @@ document.addEventListener('click', e => {
   else if (a === 'mapgo') { S.mode = 'map'; S.step = 'all'; }
   else if (a === 'mode' || a === 'tmode' || a === 'by') { S[a] = v; render(false); document.getElementById(a + '-' + v).focus(); return; }
   else if (a === 'late') { S.late = v === '1'; S.asked = null; render(false); document.getElementById(S.late ? 'demo-late' : 'demo-early').focus(); return; }
+  else if (a === 'mydetail') { if (S.open.has(v)) S.open.delete(v); else S.open.add(v); render(false); document.getElementById(b.id).focus({ preventScroll: true }); return; }
   else if (a === 'brief') { if (S.brief.has(v)) S.brief.delete(v); else S.brief.add(v); render(false); document.getElementById(b.id).focus({ preventScroll: true }); return; }
   else if (a === 'place' || a === 'tplace') {
     S[a] = v; render(false); document.getElementById('pin-' + v).focus();
@@ -1080,9 +1111,9 @@ document.addEventListener('click', e => {
     if (!n) S.err = 'Please tell us your first name.';
     else if (!okMob(m)) S.err = 'That mobile number does not look right. It should be 10 digits, starting with 04.';
     else if (!okMail(em)) S.err = 'That email does not look right. It should look like name@example.com.';
-    else { Object.assign(S.form, { name: n, mob: m, email: em }); S.step = 'shirt'; }
+    else { Object.assign(S.form, { name: n, mob: m, email: em }); S.step = 'check'; }
   }
-  else if (a === 'shirt') { S.form.shirt = v; S.step = 'check'; }
+  else if (a === 'shirt') { S.form.shirt = v; }
   else if (a === 'terms') { S.termsOpen = !S.termsOpen; }
   else if (a === 'join') {
     const c = byId(S.pick), f = S.form, w = S.pickWait;
