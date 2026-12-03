@@ -90,7 +90,7 @@ h3 { font-size: 30px; }
 label { font-weight: 700; display: block; }
 .field { display: flex; flex-direction: column; gap: 5px; }
 .field .why { font-size: 16px; color: var(--slate); }
-input[type="text"], input[type="tel"], input[type="email"], textarea { font: inherit; font-size: 20px; min-height: 56px; padding: 12px 14px; border: 2px solid var(--slate); border-radius: 6px; background: var(--panel); color: var(--ink); width: 100%; }
+input[type="text"], input[type="tel"], input[type="email"], input[type="time"], textarea { font: inherit; font-size: 20px; min-height: 56px; padding: 12px 14px; border: 2px solid var(--slate); border-radius: 6px; background: var(--panel); color: var(--ink); width: 100%; }
 textarea { font-size: 18px; line-height: 1.45; min-height: 170px; resize: vertical; }
 textarea.short { min-height: 96px; }
 .err { background: var(--coral-soft); color: var(--coral-ink); border-left: 6px solid var(--coral-ink); padding: 10px 14px; font-weight: 600; }
@@ -300,6 +300,34 @@ main.wide .map { max-width: 760px; }
 .cells span { display: flex; flex-direction: column; align-items: center; min-width: 58px; border: 1px solid var(--rule); padding: 6px 10px; font-size: 15px; font-weight: 600; color: var(--slate); }
 .cells span.wide { align-items: flex-start; }
 .cells b { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; color: var(--ink); }
+/* Organiser run sheet: one list for crew tasks and volunteer jobs. Rows stack on a phone and spread out on a wide screen */
+.filters { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.frow { display: flex; flex-direction: column; gap: 6px; }
+.frows { display: flex; flex-direction: column; gap: 12px; }
+#rf-more { align-self: flex-start; }
+.filters .seg button { font-size: 16px; padding: 8px 6px; }
+.ract button .sm { display: block; font-size: 13.5px; font-weight: 600; color: var(--slate); }
+.sumbtn { display: flex; flex-direction: column; align-items: flex-start; text-align: left; background: var(--teal-soft); border: 2px solid var(--teal-ink); border-radius: 4px; padding: 6px 12px; min-height: 48px; }
+.sumbtn b { font-family: var(--display); font-weight: 400; font-size: 50px; line-height: 0.95; }
+.sumbtn span { color: var(--ink); font-size: 15px; font-weight: 600; }
+.tlist { display: flex; flex-direction: column; gap: 10px; }
+.trow { background: var(--panel); border: 1px solid var(--rule); border-left: 6px solid var(--teal); border-radius: 4px; padding: 12px 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px 18px; }
+.trow.crewrow { border-left-color: var(--ink); }
+.trow.flagged { border-top: 4px solid var(--coral-ink); }
+.trow p { margin: 0; }
+.tmain, .tpeople { display: flex; flex-direction: column; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.tside { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tflags { display: flex; flex-direction: column; gap: 4px; }
+@media (min-width: 820px) { .trow { grid-template-columns: 170px minmax(0, 1.5fr) minmax(0, 1.2fr) 170px; align-items: start; } .tflags { grid-column: 1 / -1; } .tside { flex-direction: column; align-items: flex-start; } }
+.twhen b { color: var(--teal-ink); }
+.rtags { display: flex; flex-wrap: wrap; gap: 6px; }
+.rtag { font-size: 14px; font-weight: 700; border: 1px solid var(--rule); border-radius: 99px; padding: 1px 9px; }
+.mk { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 10px; border-radius: 4px; white-space: nowrap; }
+.mk.crew { background: var(--ink); color: var(--bg); }
+.mk.vol { background: var(--teal-soft); color: var(--teal-ink); border: 1px solid var(--teal-ink); }
+.pill.done { color: var(--slate); border-style: dashed; }
+.plink { display: inline-flex; align-items: center; min-height: 44px; background: none; border: 0; padding: 0 4px; color: var(--teal-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.times { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .foot { max-width: 800px; margin: 0 auto; padding-block: 8px 40px; color: var(--slate); font-size: 14.5px; text-align: center; }
 </style>
 
@@ -313,7 +341,7 @@ main.wide .map { max-width: 760px; }
 <div id="hero"></div>
 <div class="gut"><main id="app"></main></div>
 <div id="demo" class="demo gut"></div>
-<p class="foot gut">Example page for Phase 1. Real: the places, races, start times, aid station hours, the Mirimbah Park toilets and the Village Square address. Examples made up for the demo: the teams, the names (Kim, the Volunteer Coordinator, is an example name too), who leads each job, the jobs (the Saturday set-up, start line Course Marshal and pack-down jobs were added as examples), shift times, check-in and in-position times, the job briefs, what to bring, the meals, the volunteer shirt, which jobs are essential, the fill targets, the waitlist, volunteer numbers, the &ldquo;around&rdquo; times and the message counts. The terms are a placeholder. Nothing you type is saved or sent, and no texts or emails go out. Logos belong to SingleTrack Events. Real photos replace the initials.</p>
+<p class="foot gut">Example page for Phase 1. Real: the places, races, start times, aid station hours, the Mirimbah Park toilets and the Village Square address. Examples made up for the demo: the teams, the names (Kim, the Volunteer Coordinator, is an example name too), who leads each job, the jobs (the Saturday set-up, start line Course Marshal and pack-down jobs were added as examples), shift times, check-in and in-position times, the job briefs, what to bring, the meals, the volunteer shirt, which jobs are essential, the fill targets, the waitlist, volunteer numbers, the &ldquo;around&rdquo; times and the message counts. The terms are a placeholder. Nothing you type is saved or sent, and no texts or emails go out. Logos belong to SingleTrack Events. Real photos replace the initials.<span id="foot-crew"></span></p>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -340,7 +368,8 @@ const marks = [
 ];
 const races = { 45: '45km', 36: '36km', 22: '22km', 5: '5km', kids: '2km Kids' };
 // Shifts run on two days. Times are minutes after midnight.
-const DAYS = { sat: 'Saturday 5 December', sun: 'Sunday 6 December' };
+const DAYS = { fri: 'Friday 4 December', sat: 'Saturday 5 December', sun: 'Sunday 6 December', mon: 'Monday 7 December' };
+const DI = { fri: 0, sat: 1, sun: 2, mon: 3 }, DNAME = { fri: 'Friday', sat: 'Saturday', sun: 'Sunday', mon: 'Monday' };
 const fmt = m => { const h = Math.floor(m / 60), mm = m % 60; return ((h + 11) % 12 + 1) + (mm ? '.' + String(mm).padStart(2, '0') : '') + (h < 12 ? 'am' : 'pm'); };
 // Types of job, for browsing and for messages. hi: how a message to the whole type starts.
 const TYPES = [
@@ -369,7 +398,7 @@ const groups = [
     meal: { k: 'sat', text: 'Yes. A sausage sizzle at Village Square when we finish, about 5pm.' },
     brief: { checkin: 'Event HQ at Village Square, 12.45pm', pos: '1pm, ready to start', bring: 'Sturdy shoes, gloves if you have them, a hat, sunscreen and a warm layer for later',
       doing: ['Put up fencing and flags around the start and finish', 'Set out tables and chairs for the finish area', 'Help build the finish arch. Lots of hands make it quick'] } },
-  { id: 'startm', loc: 'village', title: 'Village Square: start line Course Marshal', tn: 'start line team', short: 'the start line', jn: 'at the start line', type: 'marshal', ess: true, lead: null, start: true,
+  { id: 'startm', loc: 'village', title: 'Village Square: start line Course Marshal', tn: 'start line team', short: 'the start line', jn: 'at the start line', type: 'marshal', ess: true, lead: null, start: true, races: ['45', '36', '22', '5'],
     job: 'Course Marshal. Keep the start clear and point runners the right way out of the village', place: 'Village Square, at the start',
     day: 'sun', s: 420, e: 615, period: 'am', styles: ['feet'], need: 2, have: 0,
     perks: 'You see every race start. The 45km and 36km go at 8am, the 22km at 9am and the 5km at 10am', target: { pct: 100, by: '29 November' },
@@ -399,7 +428,7 @@ const groups = [
     meal: { k: 'sun', text: 'Yes. A lunch pack is dropped off to you.' },
     brief: { checkin: 'At the Mirimbah Park aid station, 10am. Then a short walk to the crossing', pos: '10.15am, at the crossing', bring: 'Hat, sunscreen, water, a camp chair and a warm layer. We give you a hi-vis vest',
       doing: ['Watch for cars on Mirimbah Road', 'Hold runners until it is safe, then wave them across', 'Tell the Aid Station Manager next door if anything seems wrong'] } },
-  { id: 'kids', loc: 'village', title: 'Village Square: kids race cheering', tn: 'kids race cheer team', short: 'kids race cheering', jn: 'for kids race cheering', type: 'finish', ess: false, lead: null, finish: true,
+  { id: 'kids', loc: 'village', title: 'Village Square: kids race cheering', tn: 'kids race cheer team', short: 'kids race cheering', jn: 'for kids race cheering', type: 'finish', ess: false, lead: null, finish: true, races: ['5', 'kids'],
     job: 'Cheer on the kids race and the 5km runners', place: 'Village Square, by the start', day: 'sun', s: 570, e: 720, period: 'mid', styles: ['feet', 'chat'], need: 2, have: 1,
     perks: 'Done by lunchtime. Cowbells supplied', target: { pct: 50, by: '29 November' },
     meal: { k: null, text: 'No meal. You are done by lunchtime, and there is tea and coffee at Event HQ.' },
@@ -426,12 +455,12 @@ const groups = [
     brief: { checkin: 'Event HQ at Village Square, 3.50pm', pos: '4pm, at the finish arch', bring: 'Sturdy shoes, gloves if you have them and a warm layer',
       doing: ['Take down fencing, flags and the finish arch', 'Stack tables and chairs into the trailer', 'Pick up any rubbish so we leave the mountain clean'] } }
 ];
-groups.forEach(c => { c.offers = []; c.wait = []; c.time = fmt(c.s) + ' to ' + fmt(c.e); }); // offers: ids of people who tapped "I could lead this". wait: the waitlist, in order.
+groups.forEach(c => { c.offers = []; c.wait = []; c.status = 'Confirmed'; c.time = fmt(c.s) + ' to ' + fmt(c.e); }); // offers: ids of people who tapped "I could lead this". wait: the waitlist, in order.
 const byId = id => groups.find(c => c.id === id);
-const t0 = c => (c.day === 'sat' ? 0 : 1440) + c.s, t1 = c => (c.day === 'sat' ? 0 : 1440) + c.e;
+const t0 = c => DI[c.day] * 1440 + c.s, t1 = c => DI[c.day] * 1440 + c.e;
 const sortT = a => a.slice().sort((x, y) => t0(x) - t0(y));
 const overlap = (a, b) => t0(a) < t1(b) && t0(b) < t1(a);
-const dayName = c => c.day === 'sat' ? 'Saturday' : 'Sunday';
+const dayName = c => DNAME[c.day];
 const whenTxt = c => `${DAYS[c.day]}, ${c.time}`;
 const TIGHT = 30; // minutes. Less than this between shifts at different places is flagged for the organisers.
 const gapMins = (a, b) => t0(b) >= t1(a) ? t0(b) - t1(a) : t0(a) - t1(b);
@@ -450,11 +479,13 @@ const spots = c => c.need - onGroup(c.id).length;
 // The first shift or waitlist place this person has that overlaps c in time. skip: a shift being swapped away.
 const clashWith = (p, c, skip) => [...jobsOf(p).map(byId), ...waitOf(hostOf(p))].find(x => x && x !== c && x.id !== skip && overlap(x, c));
 const tightWith = (p, c, skip) => jobsOf(p).map(byId).find(x => x !== c && x.id !== skip && x.loc !== c.loc && !overlap(x, c) && gapMins(x, c) < TIGHT);
-function tightPairs(p) {
-  const js = sortT(jobsOf(p).map(byId)), out = [];
+// Back-to-back items at different places with less than TIGHT minutes between. Used for volunteers and for crew.
+function tightOf(list) {
+  const js = sortT(list), out = [];
   for (let i = 1; i < js.length; i++) { const a = js[i - 1], b = js[i], g = t0(b) - t1(a); if (g >= 0 && g < TIGHT && a.loc !== b.loc) out.push({ a, b, g }); }
   return out;
 }
+const tightPairs = p => tightOf(jobsOf(p).map(byId));
 const SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'], exSizes = ['M', 'L', 'S', 'XL', 'M', '2XL', 'L', 'M', null, 'S'];
 groups.forEach(c => take(c.have).forEach(n => addP(n, [c.id], { shirt: exSizes[uid % exSizes.length] })));
 onGroup('crossing')[1].jobs.unshift('startm'); // example: the start line ends 10.15am and the road crossing starts 10.30am, a tight turnaround
@@ -464,7 +495,7 @@ byId('medals').wait.push(addP(take(1)[0], [], { shirt: 'M' }).id); // example: t
 const PAST = 24; // example number of past volunteers, for the demo
 
 const S = { view: 'vol', step: 'home', runner: null, when: null, style: null, pick: null, pickWait: false, me: null, err: '', asked: null, mode: 'list', by: 'place', place: null,
-  from: 'mine', kind: null, ecEdit: false, d: {}, form: {}, terms: false, termsOpen: false, last: null, swapFrom: null, clash: null, brief: new Set(), open: new Set(), late: false,
+  from: 'mine', kind: null, ecEdit: false, d: {}, form: {}, terms: false, termsOpen: false, last: null, swapFrom: null, clash: null, brief: new Set(), open: new Set(), late: false, rf: { show: 'all', day: 'all', who: 'any', race: 'all', st: 'any' }, fopen: null, nt: {}, snote: '', tnote: '', cp: null, tk: null,
   tv: 'roster', tmode: 'list', tplace: null, addGrp: null, mv: null, msg: null, log: [], sent: null, pre: new Set() };
 const app = document.getElementById('app'), heroEl = document.getElementById('hero'), demoEl = document.getElementById('demo');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -948,15 +979,177 @@ function counts() {
     <div><p class="cap">Meals needed</p><div class="cells" id="meal-counts">${Object.keys(MEALS).map(k => `<span class="wide"><b>${meal(k)}</b>${MEALS[k]}</span>`).join('')}</div></div></div>
     <p class="sub">Counts everyone on the roster, including friends and children who come along. One meal per person per day.</p></section>`;
 }
+/* ---- Run sheet: one schedule for the Event Operational Crew and the volunteers. Organiser view only. ----
+   A volunteer job is a task that is open to the public. A crew task is the same thing, assigned by an organiser and never
+   shown on the public page. Crew means paid staff and contractors only, never volunteers.
+   Every crew name, role, task, time, status, race tag and vehicle and kit note below is an example for the demo. */
+const CREW = [
+  { id: 'mara', name: 'Mara', role: 'Operations Manager' },
+  { id: 'theo', name: 'Theo', role: 'Event Manager' },
+  { id: 'kim', name: KIM, role: 'Volunteer Coordinator' },
+  { id: 'sol', name: 'Sol', role: 'Event HQ' },
+  { id: 'ned', name: 'Ned', role: 'Course crew' },
+  { id: 'bree', name: 'Bree', role: 'Aid Station Manager, Mirimbah Park' }
+];
+const STATUSES = ['Confirmed', 'Planned', 'To confirm', 'Done'];
+const DSHORT = { fri: 'Fri 4', sat: 'Sat 5', sun: 'Sun 6', mon: 'Mon 7' };
+let tid = 0;
+const crewT = [];
+// races: 'all' or a list of race ids. lead and sup: crew ids. kit: the vehicle and kit note, plain text.
+const addT = (day, s, e, title, cat, loc, races, lead, sup, status, kit) => { const t = { id: 'c' + (++tid), day, s, e, title, cat, loc, races, lead, sup, status, kit: kit || '' }; crewT.push(t); return t; };
+addT('fri', 480, 600, 'Collect the hire vans and bring them up the mountain', 'Vehicles', 'village', 'all', 'theo', ['sol'], 'Done', 'Two hire vans');
+addT('fri', 660, 960, 'Course marking: Mirimbah Park section', 'Course', 'mirimbah', ['45', '36'], 'ned', ['bree'], 'Confirmed', 'Four-wheel drive. Flags, tape and signs');
+addT('fri', 720, 1020, 'Course marking: Mt Stirling section', 'Course', 'stirling', ['45', '36', '22'], 'ned', [], 'To confirm', 'Four-wheel drive. Flags, tape and signs'); // example clash: Ned is on both markings at once
+addT('sat', 480, 720, 'Gantry build at Village Square', 'Build and pack-down', 'village', 'all', 'mara', ['sol', 'theo'], 'Confirmed', 'Gantry, generator and sandbags');
+addT('sat', 765, 840, 'Deliver the Mt Stirling aid station kit', 'Aid stations', 'stirling', ['45', '36', '22'], 'theo', ['bree'], 'Planned', 'Van 1: tables, water drums and food boxes');
+addT('sat', 855, 930, 'Deliver the Mirimbah Park aid station kit', 'Aid stations', 'mirimbah', ['45', '36'], 'bree', [], 'To confirm', 'Van 2: tables, water drums, food boxes and a gazebo'); // example tight turnaround for Bree
+addT('sat', 1020, 1050, 'Volunteer briefing', 'Briefings', 'village', 'all', 'kim', ['mara'], 'Confirmed', '');
+addT('sat', 1080, 1125, 'Crew briefing', 'Briefings', 'village', 'all', 'mara', ['theo', 'kim', 'sol', 'ned', 'bree'], 'Confirmed', '');
+addT('sun', 330, 420, 'Start line set-up', 'Build and pack-down', 'village', 'all', 'sol', ['theo'], 'Confirmed', 'Start arch, timing mats and the PA');
+addT('sun', 390, 1020, 'Event HQ', 'Management', 'village', 'all', 'mara', ['kim'], 'Confirmed', 'Radios, first aid kit and the runner list');
+addT('sun', 420, 945, 'Mirimbah Park aid station: Aid Station Manager', 'Aid stations', 'mirimbah', ['45', '36'], 'bree', [], 'Confirmed', 'Radio and first aid kit');
+addT('sun', 780, 1020, 'Course clearing after the last runner', 'Course', 'mirimbah', ['45', '36'], 'ned', [], 'To confirm', 'Four-wheel drive, radio and first aid kit');
+addT('sun', 960, 1080, 'Finish line pack-down', 'Build and pack-down', 'village', 'all', 'theo', ['sol'], 'Planned', 'Van 1 for the gantry');
+addT('mon', 480, 720, 'Remove course markers: Mt Stirling section', 'Course', 'stirling', ['45', '36', '22'], 'ned', [], 'Planned', 'Four-wheel drive');
+addT('mon', 780, 900, 'Return the hire vans', 'Vehicles', 'village', 'all', 'theo', [], 'Planned', 'Two hire vans, full tanks');
+const crewBy = id => CREW.find(x => x.id === id);
+const placeName = id => places.find(p => p.id === id).name;
+const onTask = t => t.vol ? [] : (t.lead ? [t.lead, ...t.sup] : t.sup.slice());
+const tasksOf = id => sortT(crewT.filter(t => t.lead === id || t.sup.includes(id)));
+const jobRaces = c => c.races || (c.loc === 'village' ? 'all' : places.find(p => p.id === c.loc).races);
+// Volunteer jobs join the same list, read straight from the roster data. Nothing is copied, so nothing can drift.
+const vrow = c => ({ id: 'v-' + c.id, vol: c, day: c.day, s: c.s, e: c.e, title: c.title, loc: c.loc, races: jobRaces(c), status: c.status });
+const allTasks = () => sortT([...groups.map(vrow), ...crewT]);
+// Clashes and tight turnarounds for one crew person, using the same rules as for volunteers.
+function crewFlags(id) {
+  const ts = tasksOf(id), clash = [];
+  for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) if (overlap(ts[i], ts[j])) clash.push({ a: ts[i], b: ts[j] });
+  return { clash, tight: tightOf(ts) };
+}
+// A place with volunteers on shift and nobody leading it: no confirmed lead on the job, and no crew task there with a lead covering the whole shift.
+const uncovered = c => onGroup(c.id).length > 0 && !c.lead && !crewT.some(t => t.lead && t.loc === c.loc && t.day === c.day && t.s <= c.s && t.e >= c.e);
+const fmtSpan = t => `${fmt(t.s)} to ${fmt(t.e)}`;
+const raceTags = r => !r.length ? '' : `<p class="rtags">${(r === 'all' ? ['All races'] : r.map(x => races[x])).map(x => `<span class="rtag">${x}</span>`).join('')}</p>`;
+const stCls = s => s === 'To confirm' ? 'need' : s === 'Confirmed' ? 'ok' : s === 'Done' ? 'done' : '';
+const pLink = id => `<button type="button" class="plink" data-act="crewp" data-val="${id}">${esc(crewBy(id).name)}</button>`;
+function taskFlags(t, only) {
+  return onTask(t).filter(id => !only || id === only).flatMap(id => { const f = crewFlags(id), n = esc(crewBy(id).name);
+    return [...f.clash.filter(x => x.a === t || x.b === t).map(x => { const o = x.a === t ? x.b : x.a; return `<p class="flagline">Clash: ${n} is also on ${esc(o.title)}, ${fmtSpan(o)}.</p>`; }),
+      ...f.tight.filter(x => x.a === t || x.b === t).map(x => `<p class="flagline">Tight turnaround: ${n} has ${x.g} minutes between ${esc(x.a.title)} (ends ${fmt(x.a.e)}) and ${esc(x.b.title)} (starts ${fmt(x.b.s)}).</p>`)]; }).join('');
+}
+function volFlags(c) {
+  const gap = uncovered(c) ? `<p class="flagline">No lead here: volunteers are on shift with no crew lead or Aid Station Manager covering ${c.time}.</p>` : '';
+  return gap + onGroup(c.id).filter(p => !p.host).flatMap(p => tightPairs(p).filter(x => x.a === c || x.b === c).map(x => `<p class="flagline">Tight turnaround: ${esc(p.name)} (volunteer) has ${x.g} minutes between ${x.a.title} (ends ${fmt(x.a.e)}) and ${x.b.title} (starts ${fmt(x.b.s)}).</p>`)).join('');
+}
+function trow(t) {
+  const c = t.vol, flags = c ? volFlags(c) : taskFlags(t);
+  const people = c ? `<p>${c.lead ? `Lead: ${esc(c.lead.name)}, ${leadRole(c)}` : `No lead yet. ${KIM} looks after them`}</p>
+      <p>${onGroup(c.id).length ? `Volunteers: ${andList(onGroup(c.id).map(p => esc(p.name)))}` : 'No volunteers yet'}</p><p class="fill" id="fill-${c.id}"><b>${onGroup(c.id).length} of ${c.need} filled, ${Math.max(0, spots(c))} open</b></p>`
+    : `<p>Lead: ${t.lead ? pLink(t.lead) : 'nobody yet'}</p>${t.sup.length ? `<p>With: ${t.sup.map(pLink).join(' ')}</p>` : ''}`;
+  return `<article class="trow ${c ? 'volrow' : 'crewrow'}${flags ? ' flagged' : ''}" id="row-${t.id}">
+    <p class="twhen"><b>${fmtSpan(t)}</b></p>
+    <div class="tmain"><p><b>${esc(t.title)}</b></p><p class="sub">${placeName(t.loc)}${t.cat ? `. ${t.cat}` : c ? `. ${typeName(c)}` : ''}</p>${raceTags(t.races)}${t.kit ? `<p class="sub"><b>Vehicle and kit:</b> ${esc(t.kit)}</p>` : ''}</div>
+    <div class="tpeople">${people}</div>
+    <div class="tside"><span class="mk ${c ? 'vol' : 'crew'}">${c ? 'Volunteers' : 'Crew only'}</span><span class="pill ${stCls(t.status)}" id="st-${t.id}">${t.status}</span>${c ? '' : `<button class="smallbtn" type="button" id="edit-${t.id}" data-act="tedit" data-val="${t.id}">Change</button>`}</div>
+    ${flags ? `<div class="tflags">${flags}</div>` : ''}
+  </article>`;
+}
+function sheetTotals() {
+  const ts = allTasks();
+  return { crew: crewT.length, vol: groups.length, conf: ts.filter(t => t.status === 'To confirm').length,
+    clash: CREW.reduce((a, x) => a + crewFlags(x.id).clash.length, 0),
+    tight: CREW.reduce((a, x) => a + crewFlags(x.id).tight.length, 0) + ppl.reduce((a, p) => a + (p.host ? 0 : tightPairs(p).length), 0),
+    gaps: groups.filter(uncovered).length };
+}
+const RF0 = { show: 'all', day: 'all', who: 'any', race: 'all', st: 'any' };
+function sheetMatch(t) {
+  const f = S.rf;
+  if ((f.show === 'crew' && t.vol) || (f.show === 'vol' && !t.vol)) return false;
+  if (f.day !== 'all' && t.day !== f.day) return false;
+  if (f.who !== 'any' && !onTask(t).includes(f.who)) return false;
+  if (f.race !== 'all' && t.races !== 'all' && !t.races.includes(f.race)) return false;
+  return f.st === 'any' || t.status === f.st;
+}
+const slug = v => String(v).toLowerCase().replace(/ /g, '-');
+const fbtn = (k, v, l) => `<button type="button" id="rf-${k}-${slug(v)}" data-act="rf" data-k="${k}" data-val="${v}" aria-pressed="${S.rf[k] === v}">${l}</button>`;
+const tseg = () => `<div class="seg" role="group" aria-label="Show the rosters as a list, on a map or as the run sheet">
+    <button type="button" id="tmode-list" data-act="tmode" data-val="list" aria-pressed="${S.tmode === 'list'}">List</button>
+    <button type="button" id="tmode-map" data-act="tmode" data-val="map" aria-pressed="${S.tmode === 'map'}">Map</button>
+    <button type="button" id="tmode-sheet" data-act="tmode" data-val="sheet" aria-pressed="${S.tmode === 'sheet'}">Run sheet</button></div>`;
+function sheetView() {
+  const t = sheetTotals(), all = allTasks(), shown = all.filter(sheetMatch), f = S.rf, any = Object.keys(RF0).some(k => f[k] !== RF0[k]);
+  // On a phone the finer filters fold away so the rows come sooner. They stay open while one is in use.
+  const more = ['day', 'who', 'race', 'st'].some(k => f[k] !== RF0[k]), open = S.fopen != null ? S.fopen || more : more || matchMedia('(min-width: 820px)').matches;
+  const sumItem = (id, v, l) => `<div><b id="sum-${id}">${v}</b><span>${l}</span></div>`;
+  const frow = (id, label, inner) => `<div class="frow"><p class="cap" id="fl-${id}">${label}</p><div class="ract" role="group" aria-labelledby="fl-${id}">${inner}</div></div>`;
+  return `<div class="thead"><span class="cap">Organiser view, Mt Buller SkyRun, Friday 4 to Monday 7 December 2026</span><h2>Run sheet</h2></div>
+    <p class="sub">Every task for the event week in one list: the volunteer jobs and the Event Operational Crew tasks. Crew tasks never show on the public page.</p>
+    ${S.snote ? `<p class="note" id="sheet-note">${S.snote}</p>` : ''}
+    <div class="sum" id="sheet-summary">${sumItem('tasks', t.crew + t.vol, 'tasks')}<button type="button" class="sumbtn" id="sum-confirm-btn" data-act="rf" data-k="st" data-val="To confirm"><b id="sum-toconfirm">${t.conf}</b><span>to confirm. Tap to see them</span></button>${sumItem('clash', t.clash, 'clashes: one person, two places')}${sumItem('ctight', t.tight, 'tight turnarounds')}${sumItem('gaps', t.gaps, 'volunteer shifts with no lead')}</div>
+    <div class="tools"><button class="plainbtn" type="button" id="t-newtask" data-act="tv" data-val="newtask">Add a crew task</button></div>
+    ${tseg()}
+    <div class="filters" id="filters">
+      <div class="frow"><p class="cap" id="fl-show">Show</p><div class="seg" role="group" aria-labelledby="fl-show">${[['all', 'Everything'], ['crew', 'Crew only'], ['vol', 'Volunteers']].map(([v, l]) => `<button type="button" id="rf-show-${v}" data-act="rf" data-k="show" data-val="${v}" aria-pressed="${f.show === v}">${l}</button>`).join('')}</div></div>
+      <button class="smallbtn" type="button" id="rf-more" data-act="fopen" aria-expanded="${open}" aria-controls="rf-rows">${open ? 'Hide the filters' : 'Filter by day, person, race or status'}</button>
+      ${open ? `<div class="frows" id="rf-rows">${frow('day', 'Day', fbtn('day', 'all', 'All days') + Object.keys(DSHORT).map(d => fbtn('day', d, DSHORT[d])).join(''))}
+      ${frow('who', 'Person', fbtn('who', 'any', 'Anyone') + CREW.map(x => fbtn('who', x.id, esc(x.name))).join(''))}
+      ${frow('race', 'Race', fbtn('race', 'all', 'All races') + ['45', '36', '22', '5', 'kids'].map(r => fbtn('race', r, races[r])).join(''))}
+      ${frow('st', 'Status', fbtn('st', 'any', 'Any status') + STATUSES.map(s => fbtn('st', s, s)).join(''))}</div>` : ''}
+      ${f.who !== 'any' ? `<button class="plainbtn" type="button" id="open-crewp" data-act="crewp" data-val="${f.who}">Open ${esc(crewBy(f.who).name)}'s run sheet</button>` : ''}
+      <p class="sub" id="rs-count">Showing ${shown.length} of ${all.length} tasks.${any ? '' : ' Tap a filter to narrow it down.'}</p>
+      ${any ? '<button class="smallbtn" type="button" id="rf-clear" data-act="rfclear">Show everything again</button>' : ''}</div>
+    <div class="tlist" id="task-list">${Object.keys(DAYS).map(d => { const ts = shown.filter(x => x.day === d); return ts.length ? `<h3 class="dayhead" id="sday-${d}">${DAYS[d]}</h3>${ts.map(trow).join('')}` : ''; }).join('') || '<p class="tapnote">No tasks match. Tap Show everything again.</p>'}</div>`;
+}
+const sheetBack = '<div class="step"><button class="back" type="button" id="t-back" data-act="tv" data-val="roster">&larr; Back to the run sheet</button></div>';
+function crewPage() {
+  const x = crewBy(S.cp), n = esc(x.name), ts = tasksOf(x.id), f = crewFlags(x.id);
+  const flags = [...f.clash.map(c => `<p class="flagline">Clash: ${esc(c.a.title)} and ${esc(c.b.title)} overlap on ${dayName(c.a)}.</p>`),
+    ...f.tight.map(c => `<p class="flagline">Tight turnaround: ${c.g} minutes from ${placeName(c.a.loc)} to ${placeName(c.b.loc)} on ${dayName(c.a)}.</p>`)].join('');
+  return `${sheetBack}<div class="sheet">
+    <div class="mine-head"><span class="tag"><span>${n}'s run sheet</span></span><h2>${n}</h2><p class="role">${esc(x.role)}</p></div>
+    <p class="note" id="crewp-note">This is the page ${n} gets by link on their phone, the same way volunteers get theirs. No password, and it is always up to date. You are seeing a preview.</p>
+    ${flags ? `<div class="pullbox" id="crewp-flags">${flags}</div>` : ''}
+    ${ts.length ? Object.keys(DAYS).map(d => { const ds = ts.filter(t => t.day === d); return ds.length ? `<h3 class="dayhead">${DAYS[d]}</h3>${ds.map(t => { const others = onTask(t).filter(id => id !== x.id);
+      return `<article class="jcard" id="cp-${t.id}"><p class="twhen"><b>${fmtSpan(t)}</b></p><h3>${esc(t.title)}</h3>
+        <dl class="facts"><dt>Where</dt><dd>${placeName(t.loc)}</dd><dt>Your role</dt><dd id="cp-role-${t.id}">${t.lead === x.id ? 'Lead' : 'Support'}</dd><dt>With</dt><dd>${others.length ? andList(others.map(id => `${esc(crewBy(id).name)}${t.lead === id ? ' (lead)' : ''}`)) : 'Nobody else'}</dd>
+        <dt>Vehicle and kit</dt><dd>${t.kit ? esc(t.kit) : 'Nothing to bring'}</dd><dt>Status</dt><dd>${t.status}</dd></dl>${taskFlags(t, x.id)}</article>`; }).join('')}` : ''; }).join('')
+      : '<p class="tapnote">No tasks yet.</p>'}</div>`;
+}
+function taskPage() {
+  const t = crewT.find(x => x.id === S.tk), on = onTask(t);
+  return `${sheetBack}<div class="sheet"><h2>${esc(t.title)}</h2>
+    <p class="sub">${DAYS[t.day]}, ${fmtSpan(t)}. ${placeName(t.loc)}. Crew only, never on the public page.</p>
+    ${S.tnote ? `<p class="note" id="task-note">${S.tnote}</p>` : ''}${taskFlags(t)}
+    <p class="q" id="st-q">Status</p><div class="ract" role="group" aria-labelledby="st-q">${STATUSES.map(s => `<button type="button" id="tstat-${slug(s)}" data-act="tstat" data-val="${s}" aria-pressed="${t.status === s}">${s}</button>`).join('')}</div>
+    <p class="q" id="ld-q">Lead</p><div class="ract" role="group" aria-labelledby="ld-q">${CREW.map(x => `<button type="button" id="tlead-${x.id}" data-act="tlead" data-val="${x.id}" aria-pressed="${t.lead === x.id}">${esc(x.name)}<small class="sm">${esc(x.role)}</small></button>`).join('')}</div>
+    <p class="q">Also on this task</p>${t.sup.length ? `<div class="ract">${t.sup.map(id => `<button type="button" id="tunsup-${id}" data-act="tunsup" data-val="${id}">Take ${esc(crewBy(id).name)} off</button>`).join('')}</div>` : '<p class="sub">Nobody else yet.</p>'}
+    <p class="q" id="add-q">Add a person</p>${CREW.some(x => !on.includes(x.id)) ? `<div class="ract" role="group" aria-labelledby="add-q">${CREW.filter(x => !on.includes(x.id)).map(x => `<button type="button" id="tsup-${x.id}" data-act="tsup" data-val="${x.id}">Add ${esc(x.name)}</button>`).join('')}</div>` : '<p class="sub">Everyone is on it.</p>'}
+    <button class="plainbtn soft" type="button" id="task-done" data-act="tv" data-val="roster">Back to the run sheet</button></div>`;
+}
+function newTaskPage() {
+  const nt = S.nt, pick = (act, v, l, on) => `<button type="button" id="${act}-${v}" data-act="${act}" data-val="${v}" aria-pressed="${on}">${l}</button>`;
+  return `${sheetBack}<div class="sheet"><h2>Add a crew task</h2>
+    <p class="sub">Crew tasks are for the Event Operational Crew only. They never show on the public page.</p>
+    ${S.err ? `<p class="err" role="alert">${S.err}</p>` : ''}
+    <div class="field"><label for="nt-name">Task</label><input type="text" id="nt-name" autocomplete="off" placeholder="What needs doing" value="${dv('nt-name')}"></div>
+    <p class="q" id="ntd-q">Day</p><div class="ract" role="group" aria-labelledby="ntd-q">${Object.keys(DSHORT).map(d => pick('ntday', d, DSHORT[d], nt.day === d)).join('')}</div>
+    <div class="times"><div class="field"><label for="nt-s">Start</label><input type="time" id="nt-s" value="${dv('nt-s')}"></div><div class="field"><label for="nt-e">End</label><input type="time" id="nt-e" value="${dv('nt-e')}"></div></div>
+    <p class="q" id="ntp-q">Place</p><div class="ract" role="group" aria-labelledby="ntp-q">${places.map(p => pick('ntplace', p.id, p.name, nt.loc === p.id)).join('')}</div>
+    <p class="q" id="ntl-q">Lead</p><div class="ract" role="group" aria-labelledby="ntl-q">${CREW.map(x => pick('ntlead', x.id, esc(x.name), nt.lead === x.id)).join('')}</div>
+    <button class="go" type="button" id="nt-save" data-act="ntsave">Add the task</button></div>`;
+}
+const told = n => `${n} ${n === 1 ? 'person' : 'people'} would be told by text and email. This is a demo: nothing was actually sent.`;
+const hm = v => { const m = /^(\d{1,2}):(\d{2})/.exec(v || ''); return m ? +m[1] * 60 + +m[2] : null; };
 const toBtn = (v, l) => `<button type="button" id="to-${v.replace(':', '-')}" data-act="msgto" data-val="${v}" aria-pressed="${S.msg.to === v}">${l}</button>`;
 const teams = {
-  roster: () => { const t = totals(), list = groups.slice().sort((a, b) => ((b.ess && short(b) > 0) - (a.ess && short(a) > 0)) || (short(b) / b.need - short(a) / a.need));
+  roster: () => { if (S.tmode === 'sheet') return sheetView();
+    const t = totals(), list = groups.slice().sort((a, b) => ((b.ess && short(b) > 0) - (a.ess && short(a) > 0)) || (short(b) / b.need - short(a) / a.need));
     const sumItem = (id, v, l) => `<div><b id="sum-${id}">${v}</b><span>${l}</span></div>`;
     return `<div class="thead"><span class="cap">Organiser view, Mt Buller SkyRun, Saturday 5 and Sunday 6 December 2026</span><h2>Event roster</h2></div>
-    <div class="sum" id="summary">${sumItem('filled', `${t.filled} of ${t.need}`, 'shifts filled')}${sumItem('short', t.short, 'jobs need 2 or more')}${sumItem('lead', t.nolead, 'jobs need a lead')}${sumItem('behind', t.behind, 'jobs behind target')}${sumItem('pulls', t.pulls, 'asked to pull out')}${sumItem('tight', t.tight, 'tight turnarounds')}${sumItem('wait', t.waiting, 'on waitlists')}${sumItem('new', t.fresh, 'new today')}</div>
+    <div class="sum" id="summary">${sumItem('filled', `${t.filled} of ${t.need}`, 'shifts filled')}${sumItem('short', t.short, 'jobs need 2 or more')}${sumItem('lead', t.nolead, 'jobs need a lead')}${sumItem('behind', t.behind, 'jobs behind target')}${sumItem('pulls', t.pulls, 'asked to pull out')}${sumItem('tight', t.tight, 'tight turnarounds')}${sumItem('wait', t.waiting, 'on waitlists')}${sumItem('new', t.fresh, 'new today')}<button type="button" class="sumbtn" id="sum-tc" data-act="toconfirm"><b>${allTasks().filter(x => x.status === 'To confirm').length}</b><span>run sheet tasks to confirm</span></button></div>
     ${counts()}
     <div class="tools"><button class="plainbtn" type="button" id="t-add" data-act="tv" data-val="add">Add a volunteer by phone</button><button class="plainbtn" type="button" id="t-msgall" data-act="tmsgall">Message volunteers</button><button class="plainbtn soft" type="button" id="t-print" data-act="toast" data-val="In the real thing, this prints a roster for every job as a backup for race day.">Print rosters</button></div>
-    ${seg('tmode', S.tmode, 'rosters')}
+    ${tseg()}
     ${S.tmode === 'map' ? mapBlock('team') : `<p class="sub">Essential jobs with gaps sit at the top, then the biggest gaps. A request to pull out counts as a gap. Tap a name to move that person, confirm them as lead or set a private flag.</p><div class="rgrid">${list.map(rost).join('')}</div>`}
     ${S.log.length ? `<section class="log" id="sent-log" aria-labelledby="log-head"><h3 id="log-head">Sent messages</h3><p class="sub">Demo only. Nothing was actually sent.</p>
       <ul>${S.log.map(m => `<li><b>To ${m.to}, ${m.n} ${m.n === 1 ? 'person' : 'people'}</b><span>${esc(m.text)}</span></li>`).join('')}</ul></section>` : ''}`; },
@@ -999,6 +1192,9 @@ const teams = {
     <p class="cap">How it looks on their phone</p>
     <div class="txt" id="msg-prev">${esc(text)}</div>
     <button class="go" type="button" id="msg-send" data-act="send">Send to ${r.n} ${r.n === 1 ? 'person' : 'people'}</button></div>`; },
+  crewp: () => crewPage(),
+  task: () => taskPage(),
+  newtask: () => newTaskPage(),
   sent: () => `${tback}<div class="sheet"><h2 id="sent-head">Sent to ${S.sent.n} ${S.sent.n === 1 ? 'person' : 'people'}</h2>
     <p class="note" id="sent-note">This is a demo. Nothing was actually sent. In the real thing, this goes out as a text and an email.</p>
     <div class="txt">${esc(S.sent.text)}</div>
@@ -1044,6 +1240,7 @@ function render(focus) {
   heroEl.innerHTML = !team && S.step === 'home' ? hero() : '';
   app.innerHTML = team ? teams[S.tv]() : screens[S.step]();
   demoEl.innerHTML = demo();
+  document.getElementById('foot-crew').textContent = team ? ' In the organiser run sheet, the Event Operational Crew tasks, the crew names and roles, the task statuses, the race tags and the vehicle and kit notes are all examples too.' : '';
   layoutMap();
   document.getElementById('view-vol').setAttribute('aria-pressed', !team);
   document.getElementById('view-team').setAttribute('aria-pressed', team);
@@ -1064,7 +1261,7 @@ document.addEventListener('click', e => {
   const a = b.dataset.act, v = b.dataset.val, key = scr(), d = S.d;
   app.querySelectorAll('input, textarea').forEach(i => { d[i.id] = i.value; });
   const val = id => (d[id] || '').trim();
-  S.err = ''; S.clash = null;
+  S.err = ''; S.clash = null; S.snote = ''; S.tnote = '';
   if (a === 'view') { S.view = b.dataset.v; S.tv = 'roster'; }
   else if (a === 'go') { S.step = b.dataset.s; S.asked = null; S.ecEdit = false; S.swapFrom = null; }
   else if (a === 'mapgo') { S.mode = 'map'; S.step = 'all'; }
@@ -1147,7 +1344,35 @@ document.addEventListener('click', e => {
   else if (a === 'unwait') { const p = meP(), c = byId(v); c.wait = c.wait.filter(id => id !== p.id); if (!leaveIfEmpty()) toast(`You are off the waitlist for ${c.title}.`); }
   else if (a === 'pullreq') { meP().pull[v] = { why: val('why-' + v) }; S.asked = null; toast(`Thanks for telling us. ${KIM} will be in touch.`); render(false); document.getElementById('pulled-' + v).focus(); return; }
   else if (a === 'pullundo') { delete meP().pull[v]; toast(`Great. You are still on the ${byId(v).tn}.`); }
-  else if (a === 'tv') { S.tv = v; S.addGrp = null; S.mv = null; }
+  else if (a === 'tv') { S.tv = v; S.addGrp = null; S.mv = null; if (v === 'newtask') S.nt = {}; }
+  else if (a === 'rf') S.rf[b.dataset.k] = v;
+  else if (a === 'rfclear') S.rf = { ...RF0 };
+  else if (a === 'fopen') S.fopen = b.getAttribute('aria-expanded') !== 'true';
+  else if (a === 'toconfirm') { S.tmode = 'sheet'; S.rf = { ...RF0, st: 'To confirm' }; }
+  else if (a === 'crewp') { S.cp = v; S.tv = 'crewp'; }
+  else if (a === 'tedit') { S.tk = v; S.tv = 'task'; }
+  else if (a === 'tstat' || a === 'tlead' || a === 'tsup' || a === 'tunsup') {
+    const t = crewT.find(x => x.id === S.tk), before = onTask(t);
+    if (a === 'tstat') t.status = v;
+    else if (a === 'tlead') { t.lead = v; t.sup = t.sup.filter(id => id !== v); }
+    else if (a === 'tsup') { if (!onTask(t).includes(v)) t.sup.push(v); }
+    else t.sup = t.sup.filter(id => id !== v);
+    S.tnote = `Saved. ${told(new Set([...before, ...onTask(t)]).size)}`;
+  }
+  else if (a === 'ntday') S.nt.day = v;
+  else if (a === 'ntplace') S.nt.loc = v;
+  else if (a === 'ntlead') S.nt.lead = v;
+  else if (a === 'ntsave') {
+    const n = val('nt-name'), st = hm(val('nt-s')), en = hm(val('nt-e')), nt = S.nt;
+    if (!n) S.err = 'Please say what the task is.';
+    else if (!nt.day) S.err = 'Please pick a day.';
+    else if (st == null || en == null) S.err = 'Please put in a start and an end time.';
+    else if (en <= st) S.err = 'The end time needs to be after the start time.';
+    else if (!nt.loc) S.err = 'Please pick a place.';
+    else if (!nt.lead) S.err = 'Please pick who leads it.';
+    else { const t = addT(nt.day, st, en, n, '', nt.loc, [], nt.lead, [], 'Planned', '');
+      S.snote = `Added ${esc(t.title)}, ${DSHORT[t.day]}, ${fmtSpan(t)}. ${told(1)}`; S.nt = {}; S.tv = 'roster'; S.tmode = 'sheet'; }
+  }
   else if (a === 'addgrp') S.addGrp = v;
   else if (a === 'addsave') {
     const n = val('add-name'), em = val('add-mail'), c = S.addGrp && byId(S.addGrp);
