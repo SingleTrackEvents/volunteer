@@ -322,6 +322,7 @@ main.wide .map { max-width: 760px; }
 .twhen b { color: var(--teal-ink); }
 .rtags { display: flex; flex-wrap: wrap; gap: 6px; }
 .rtag { font-size: 14px; font-weight: 700; border: 1px solid var(--rule); border-radius: 99px; padding: 1px 9px; }
+.rtag.none { font-weight: 600; color: var(--slate); border-style: dashed; }
 .mk { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 10px; border-radius: 4px; white-space: nowrap; }
 .mk.crew { background: var(--ink); color: var(--bg); }
 .mk.vol { background: var(--teal-soft); color: var(--teal-ink); border: 1px solid var(--teal-ink); }
@@ -367,6 +368,7 @@ const marks = [
   { id: 'craigs', name: "Craig's Hut", lat: -37.110, lon: 146.535 }
 ];
 const races = { 45: '45km', 36: '36km', 22: '22km', 5: '5km', kids: '2km Kids' };
+const RACE_IDS = ['45', '36', '22', '5', 'kids'], RSTART = { 45: '8am', 36: '8am', 22: '9am', 5: '10am', kids: '11am' }; // real start times
 // Shifts run on two days. Times are minutes after midnight.
 const DAYS = { fri: 'Friday 4 December', sat: 'Saturday 5 December', sun: 'Sunday 6 December', mon: 'Monday 7 December' };
 const DI = { fri: 0, sat: 1, sun: 2, mon: 3 }, DNAME = { fri: 'Friday', sat: 'Saturday', sun: 'Sunday', mon: 'Monday' };
@@ -797,11 +799,11 @@ const screens = {
     <h2>Which race are they in?</h2>
     <div class="field"><label for="runner-name">Their first name</label><input type="text" id="runner-name" autocomplete="off" placeholder="Tom" value="${esc(S.d['runner-name'] || S.runner && S.runner.name || '')}"><span class="why">Only so we can say when to look out for them. We do not keep it.</span></div>
     <div class="choices">
-      ${big('race', '45', '45km', 'Starts at 8am')}
-      ${big('race', '36', '36km', 'Starts at 8am')}
-      ${big('race', '22', '22km', 'Starts at 9am')}
-      ${big('race', '5', '5km', 'Starts at 10am')}
-      ${big('race', 'kids', '2km Kids', 'Starts at 11am')}
+      ${big('race', '45', '45km', 'Starts at ' + RSTART[45])}
+      ${big('race', '36', '36km', 'Starts at ' + RSTART[36])}
+      ${big('race', '22', '22km', 'Starts at ' + RSTART[22])}
+      ${big('race', '5', '5km', 'Starts at ' + RSTART[5])}
+      ${big('race', 'kids', '2km Kids', 'Starts at ' + RSTART.kids)}
       ${big('race', 'unsure', "I'm not sure")}
     </div>${help}`,
   when: () => `${stepBar(2, 'who')}
@@ -1029,7 +1031,7 @@ function crewFlags(id) {
 // A place with volunteers on shift and nobody leading it: no confirmed lead on the job, and no crew task there with a lead covering the whole shift.
 const uncovered = c => onGroup(c.id).length > 0 && !c.lead && !crewT.some(t => t.lead && t.loc === c.loc && t.day === c.day && t.s <= c.s && t.e >= c.e);
 const fmtSpan = t => `${fmt(t.s)} to ${fmt(t.e)}`;
-const raceTags = r => !r.length ? '' : `<p class="rtags">${(r === 'all' ? ['All races'] : r.map(x => races[x])).map(x => `<span class="rtag">${x}</span>`).join('')}</p>`;
+const raceTags = r => !r.length ? '<p class="rtags"><span class="rtag none">No race set</span></p>' : `<p class="rtags">${(r === 'all' ? ['All races'] : r.map(x => races[x])).map(x => `<span class="rtag">${x}</span>`).join('')}</p>`;
 const stCls = s => s === 'To confirm' ? 'need' : s === 'Confirmed' ? 'ok' : s === 'Done' ? 'done' : '';
 const pLink = id => `<button type="button" class="plink" data-act="crewp" data-val="${id}">${esc(crewBy(id).name)}</button>`;
 function taskFlags(t, only) {
@@ -1112,7 +1114,7 @@ function crewPage() {
     ${ts.length ? Object.keys(DAYS).map(d => { const ds = ts.filter(t => t.day === d); return ds.length ? `<h3 class="dayhead">${DAYS[d]}</h3>${ds.map(t => { const others = onTask(t).filter(id => id !== x.id);
       return `<article class="jcard" id="cp-${t.id}"><p class="twhen"><b>${fmtSpan(t)}</b></p><h3>${esc(t.title)}</h3>
         <dl class="facts"><dt>Where</dt><dd>${placeName(t.loc)}</dd><dt>Your role</dt><dd id="cp-role-${t.id}">${t.lead === x.id ? 'Lead' : 'Support'}</dd><dt>With</dt><dd>${others.length ? andList(others.map(id => `${esc(crewBy(id).name)}${t.lead === id ? ' (lead)' : ''}`)) : 'Nobody else'}</dd>
-        <dt>Vehicle and kit</dt><dd>${t.kit ? esc(t.kit) : 'Nothing to bring'}</dd><dt>Status</dt><dd>${t.status}</dd></dl>${taskFlags(t, x.id)}</article>`; }).join('')}` : ''; }).join('')
+        <dt>Races</dt><dd id="cp-races-${t.id}">${raceTags(t.races)}</dd><dt>Vehicle and kit</dt><dd>${t.kit ? esc(t.kit) : 'Nothing to bring'}</dd><dt>Status</dt><dd>${t.status}</dd></dl>${taskFlags(t, x.id)}</article>`; }).join('')}` : ''; }).join('')
       : '<p class="tapnote">No tasks yet.</p>'}</div>`;
 }
 function taskPage() {
@@ -1122,6 +1124,7 @@ function taskPage() {
     ${S.tnote ? `<p class="note" id="task-note">${S.tnote}</p>` : ''}${taskFlags(t)}
     <p class="q" id="st-q">Status</p><div class="ract" role="group" aria-labelledby="st-q">${STATUSES.map(s => `<button type="button" id="tstat-${slug(s)}" data-act="tstat" data-val="${s}" aria-pressed="${t.status === s}">${s}</button>`).join('')}</div>
     <p class="q" id="ld-q">Lead</p><div class="ract" role="group" aria-labelledby="ld-q">${CREW.map(x => `<button type="button" id="tlead-${x.id}" data-act="tlead" data-val="${x.id}" aria-pressed="${t.lead === x.id}">${esc(x.name)}<small class="sm">${esc(x.role)}</small></button>`).join('')}</div>
+    ${raceChips('trace', t.races)}
     <p class="q">Also on this task</p>${t.sup.length ? `<div class="ract">${t.sup.map(id => `<button type="button" id="tunsup-${id}" data-act="tunsup" data-val="${id}">Take ${esc(crewBy(id).name)} off</button>`).join('')}</div>` : '<p class="sub">Nobody else yet.</p>'}
     <p class="q" id="add-q">Add a person</p>${CREW.some(x => !on.includes(x.id)) ? `<div class="ract" role="group" aria-labelledby="add-q">${CREW.filter(x => !on.includes(x.id)).map(x => `<button type="button" id="tsup-${x.id}" data-act="tsup" data-val="${x.id}">Add ${esc(x.name)}</button>`).join('')}</div>` : '<p class="sub">Everyone is on it.</p>'}
     <button class="plainbtn soft" type="button" id="task-done" data-act="tv" data-val="roster">Back to the run sheet</button></div>`;
@@ -1134,9 +1137,21 @@ function newTaskPage() {
     <div class="field"><label for="nt-name">Task</label><input type="text" id="nt-name" autocomplete="off" placeholder="What needs doing" value="${dv('nt-name')}"></div>
     <p class="q" id="ntd-q">Day</p><div class="ract" role="group" aria-labelledby="ntd-q">${Object.keys(DSHORT).map(d => pick('ntday', d, DSHORT[d], nt.day === d)).join('')}</div>
     <div class="times"><div class="field"><label for="nt-s">Start</label><input type="time" id="nt-s" value="${dv('nt-s')}"></div><div class="field"><label for="nt-e">End</label><input type="time" id="nt-e" value="${dv('nt-e')}"></div></div>
+    <p class="sub" id="nt-later">Later, a task can be set against a race start, so it moves when the start moves.</p>
+    ${raceChips('ntrace', nt.races)}
     <p class="q" id="ntp-q">Place</p><div class="ract" role="group" aria-labelledby="ntp-q">${places.map(p => pick('ntplace', p.id, p.name, nt.loc === p.id)).join('')}</div>
     <p class="q" id="ntl-q">Lead</p><div class="ract" role="group" aria-labelledby="ntl-q">${CREW.map(x => pick('ntlead', x.id, esc(x.name), nt.lead === x.id)).join('')}</div>
     <button class="go" type="button" id="nt-save" data-act="ntsave">Add the task</button></div>`;
+}
+// Race chips for the add and change forms, each with its real start time. Times are not tied to the starts yet (a later phase).
+const raceChips = (act, cur) => { const sel = cur === 'all' ? RACE_IDS : cur || [];
+  return `<p class="q" id="${act}-q">Which races?</p><div class="ract" role="group" aria-labelledby="${act}-q">
+    <button type="button" id="${act}-all" data-act="${act}" data-val="all" aria-pressed="${cur === 'all'}">All races</button>
+    ${RACE_IDS.map(r => `<button type="button" id="${act}-${r}" data-act="${act}" data-val="${r}" aria-pressed="${sel.includes(r)}">${races[r]}<small class="sm">${RSTART[r]} start</small></button>`).join('')}</div>`; };
+function toggleRace(cur, v) {
+  if (v === 'all') return cur === 'all' ? [] : 'all';
+  const a = cur === 'all' ? RACE_IDS.slice() : (cur || []).slice(), b = a.includes(v) ? a.filter(x => x !== v) : [...a, v];
+  return b.length === RACE_IDS.length ? 'all' : RACE_IDS.filter(r => b.includes(r));
 }
 const told = n => `${n} ${n === 1 ? 'person' : 'people'} would be told by text and email. This is a demo: nothing was actually sent.`;
 const hm = v => { const m = /^(\d{1,2}):(\d{2})/.exec(v || ''); return m ? +m[1] * 60 + +m[2] : null; };
@@ -1362,6 +1377,8 @@ document.addEventListener('click', e => {
   else if (a === 'ntday') S.nt.day = v;
   else if (a === 'ntplace') S.nt.loc = v;
   else if (a === 'ntlead') S.nt.lead = v;
+  else if (a === 'ntrace') S.nt.races = toggleRace(S.nt.races, v);
+  else if (a === 'trace') { const t = crewT.find(x => x.id === S.tk); t.races = toggleRace(t.races, v); } // a race change alone tells nobody
   else if (a === 'ntsave') {
     const n = val('nt-name'), st = hm(val('nt-s')), en = hm(val('nt-e')), nt = S.nt;
     if (!n) S.err = 'Please say what the task is.';
@@ -1370,7 +1387,7 @@ document.addEventListener('click', e => {
     else if (en <= st) S.err = 'The end time needs to be after the start time.';
     else if (!nt.loc) S.err = 'Please pick a place.';
     else if (!nt.lead) S.err = 'Please pick who leads it.';
-    else { const t = addT(nt.day, st, en, n, '', nt.loc, [], nt.lead, [], 'Planned', '');
+    else { const t = addT(nt.day, st, en, n, '', nt.loc, nt.races || [], nt.lead, [], 'Planned', '');
       S.snote = `Added ${esc(t.title)}, ${DSHORT[t.day]}, ${fmtSpan(t)}. ${told(1)}`; S.nt = {}; S.tv = 'roster'; S.tmode = 'sheet'; }
   }
   else if (a === 'addgrp') S.addGrp = v;
